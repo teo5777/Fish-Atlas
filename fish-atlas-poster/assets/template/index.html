@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21150d">
+  <title>鱼类标本海报 · 标准化模板</title>
+  <style>
+    @font-face {
+      font-family: "Alimama DongFang DaKai";
+      src: url("./assets/fonts/AlimamaDongFangDaKai-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: dark;
+      --ink: #eee5d2;
+      --muted: #bd9d65;
+      --panel: #19130e;
+      --line: rgba(226, 206, 168, .14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 56% 0%, #302116 0%, #17120d 62%, #100d0a 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+    .shell { width: min(1500px, 100%); margin: 0 auto; padding: 28px clamp(16px, 3vw, 46px) 36px; }
+    header { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 0 0 20px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--muted); font: 400 11px/1.4 "Alimama DongFang DaKai", serif; letter-spacing: .24em; text-transform: uppercase; }
+    h1 { margin: 7px 0 0; font: 400 clamp(23px, 3vw, 34px)/1.12 "Alimama DongFang DaKai", serif; letter-spacing: .04em; }
+    .header-note { max-width: 420px; color: #a69b8b; font-size: 12px; line-height: 1.7; text-align: right; }
+    .layout { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(280px, 370px); align-items: start; gap: clamp(22px, 4vw, 60px); padding-top: 26px; }
+    .preview-stage {
+      position: sticky; top: 18px; align-self: start;
+      display: grid; place-items: center; height: calc(100vh - 36px); min-height: 0;
+      padding: 0 0 18px;
+    }
+    .poster {
+      position: relative;
+      width: min(100%, 620px, calc((100vh - 54px) * .75));
+      aspect-ratio: 3 / 4;
+      container-type: inline-size;
+      overflow: hidden;
+      isolation: isolate;
+      background: #2b1b10 url("./assets/backgrounds/espresso-ochre.png") center / 100% 100% no-repeat;
+      box-shadow: 0 24px 90px rgba(0,0,0,.45), 0 0 0 1px rgba(233,213,178,.09);
+    }
+    .fish-zone {
+      position: absolute;
+      left: 0; top: 0; width: 100%; height: 75%;
+      display: grid; place-items: center;
+      overflow: hidden;
+    }
+    .fish {
+      width: 70.312%; height: 70.312%; object-fit: contain; object-position: center;
+      filter: drop-shadow(0 9px 7px rgba(0,0,0,.13));
+      user-select: none; -webkit-user-drag: none;
+    }
+    .fish.is-flipped { transform: scaleX(-1); }
+    .title-zone {
+      position: absolute;
+      left: 10%; top: 75%; width: 80%; height: 25%;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding-bottom: 1.2%;
+    }
+    .title-cn {
+      max-width: 100%; overflow: hidden; white-space: nowrap;
+      color: #bd965a; font: 400 4.948cqw/1.16 "Alimama DongFang DaKai", serif;
+      letter-spacing: .13em; text-indent: .13em;
+      text-shadow: 0 1px 1px rgba(255,231,181,.09);
+    }
+    .title-en {
+      max-width: 100%; overflow: hidden; white-space: nowrap;
+      margin-top: clamp(4px, .9vw, 9px); color: #dcc286;
+      font: 400 1.823cqw/1.25 "Alimama DongFang DaKai", serif;
+      letter-spacing: .22em; text-indent: .22em;
+    }
+    .caption { margin-top: 13px; color: #81796e; font-size: 11px; letter-spacing: .02em; }
+    .controls { position: sticky; top: 18px; padding: 20px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(35,27,19,.93), rgba(21,17,13,.96)); box-shadow: 0 16px 42px rgba(0,0,0,.16); }
+    .section-label { margin: 0 0 15px; color: #d3bd91; font-size: 11px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+    .field { margin: 0 0 15px; }
+    label { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 7px; color: #d4ccbe; font-size: 12px; }
+    label span { color: #867c6d; font-size: 10px; }
+    input[type="text"], input[type="file"] {
+      display: block; width: 100%; min-height: 40px; border: 1px solid rgba(220,200,163,.2);
+      border-radius: 2px; background: rgba(9,8,7,.35); color: #f3ecdf; padding: 9px 11px;
+      font: inherit; font-size: 13px; outline: none;
+    }
+    input[type="text"]:focus, input[type="file"]:focus { border-color: rgba(194,155,95,.7); }
+    input[type="file"] { padding: 8px; font-size: 11px; }
+    input[type="number"] {
+      width: 100%; min-height: 38px; border: 1px solid rgba(220,200,163,.2);
+      border-radius: 2px; background: rgba(9,8,7,.35); color: #f3ecdf;
+      padding: 8px 11px; font: inherit; font-size: 13px; outline: none;
+    }
+    input[type="number"]:focus { border-color: rgba(194,155,95,.7); }
+    .number-row { display: grid; grid-template-columns: 1fr 34px; gap: 8px; align-items: center; }
+    .number-row span { color: #cdb78e; font-size: 11px; }
+    input[type="color"] {
+      width: 42px; height: 34px; padding: 3px; border: 1px solid rgba(220,200,163,.2);
+      border-radius: 2px; background: rgba(9,8,7,.35); cursor: pointer;
+    }
+    .background-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .background-grid button { min-height: 38px; border-color: rgba(215,194,153,.28); background: transparent; color: #d7c8ab; font-size: 11px; letter-spacing: .02em; }
+    .background-grid button.active { border-color: #c69d63; background: #4a3320; color: #f3e3c2; }
+    input[type="file"]::file-selector-button { margin-right: 10px; border: 1px solid rgba(215,194,153,.28); background: #292015; color: #e3d5b9; padding: 5px 8px; border-radius: 2px; }
+    .range-row { display: grid; grid-template-columns: 1fr 56px; gap: 11px; align-items: center; }
+    input[type="range"] { width: 100%; accent-color: #be965d; }
+    output { color: #cdb78e; font: 12px "Alimama DongFang DaKai", serif; text-align: right; }
+    .rule { height: 1px; margin: 19px 0; background: var(--line); }
+    .spec { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; color: #9e9587; font-size: 11px; }
+    .spec strong { color: #e2d2b0; font-weight: 500; }
+    .actions { display: grid; grid-template-columns: 1fr auto; gap: 9px; margin-top: 20px; }
+    button { min-height: 43px; border: 1px solid #ae8953; border-radius: 2px; background: #b58d56; color: #1b140c; font: 600 12px/1 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; letter-spacing: .08em; cursor: pointer; transition: .18s ease; }
+    button:hover { background: #d1aa70; transform: translateY(-1px); }
+    button.secondary { border-color: rgba(215,194,153,.28); background: transparent; color: #d7c8ab; padding: 0 14px; }
+    button.secondary:hover { background: rgba(215,194,153,.08); }
+    .status { min-height: 20px; margin: 12px 0 0; color: #9f937e; font-size: 10px; line-height: 1.6; }
+    .footnote { margin-top: 16px; color: #766e61; font-size: 10px; line-height: 1.7; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .preview-stage { position: static; height: auto; min-height: 0; }
+      .poster { width: min(100%, 500px, calc((100vw - 24px) * .75)); }
+      .controls { position: static; }
+      .header-note { display: none; }
+    }
+    @media (max-width: 430px) { .shell { padding-inline: 12px; } .controls { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <div class="eyebrow">A standard specimen series</div>
+        <h1>鱼类标本海报 · 标准化模板</h1>
+      </div>
+      <div class="header-note">固定画幅、分区、字体与字距；仅替换鱼类素材和名称。导出始终为 1536 × 2048 px。</div>
+    </header>
+
+    <section class="layout">
+      <div class="preview-stage">
+        <article id="poster" class="poster" aria-label="锦鲤复古海报预览">
+          <div class="fish-zone"><img id="fish" class="fish" src="./assets/koi.png" alt="手绘锦鲤插画"></div>
+          <div class="title-zone">
+            <div id="titleCn" class="title-cn">锦鲤</div>
+            <div id="titleEn" class="title-en">KOI</div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="controls" aria-label="海报设置">
+        <p class="section-label">海报内容</p>
+        <div class="field">
+          <label for="nameCn">中文名称 <span>Alimama DongFang DaKai / 阿里妈妈东方大楷</span></label>
+          <input id="nameCn" type="text" value="锦鲤" maxlength="14">
+        </div>
+        <div class="field">
+          <label for="nameEn">英文名称 <span>同款字体 · 固定字距</span></label>
+          <input id="nameEn" type="text" value="KOI" maxlength="28">
+        </div>
+        <div class="field">
+          <label for="fishUpload">鱼类插画 <span>透明 PNG 最佳</span></label>
+          <input id="fishUpload" type="file" accept="image/png,image/jpeg,image/webp">
+        </div>
+        <div class="field">
+          <label>鱼嘴方向 <span>标准：朝左</span></label>
+          <button id="flipFishButton" class="secondary" type="button">水平翻转（鱼嘴朝左）</button>
+        </div>
+        <div class="field">
+          <label for="backgroundUpload">自定义背景 <span>PNG / JPG · 自动铺满画布</span></label>
+          <input id="backgroundUpload" type="file" accept="image/png,image/jpeg,image/webp">
+        </div>
+        <div class="field">
+          <label>背景预设 <span>可随时切换</span></label>
+          <div class="background-grid">
+            <button type="button" data-background="espresso" class="active">深咖啡</button>
+            <button type="button" data-background="olive">橄榄绿</button>
+            <button type="button" data-background="indigo">靛蓝灰</button>
+            <button type="button" data-background="cloud">祥云青灰</button>
+            <button type="button" data-background="thunder">回纹朱红</button>
+            <button type="button" data-background="lotus">荷花松绿</button>
+            <button type="button" data-background="plum">梅花紫</button>
+            <button type="button" data-background="lattice">窗棂金棕</button>
+            <button type="button" data-background="paper">自定义 / 纸纹</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fishScale">鱼体大小 <span>等比放大 · 安全范围 50–140%</span></label>
+          <div class="number-row">
+            <input id="fishScale" type="number" min="50" max="140" value="110" step="1" inputmode="numeric" aria-label="鱼体大小百分比">
+            <span>%</span>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <p class="section-label">文字样式</p>
+        <div class="field">
+          <label for="titleGap">中英文字间距 <span>标准画布像素</span></label>
+          <div class="number-row">
+            <input id="titleGap" type="number" min="0" max="120" value="24" step="1" inputmode="numeric">
+            <span>px</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cnSize">中文字号 <span>标准画布像素</span></label>
+          <div class="number-row">
+            <input id="cnSize" type="number" min="24" max="160" step="1" value="120" inputmode="numeric">
+            <span>px</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cnColor">中文颜色 <span id="cnColorValue">#BD965A</span></label>
+          <input id="cnColor" type="color" value="#bd965a">
+        </div>
+        <div class="field">
+          <label for="enSize">英文大小 <span>标准画布像素</span></label>
+          <div class="number-row">
+            <input id="enSize" type="number" min="12" max="80" step="1" value="50" inputmode="numeric">
+            <span>px</span>
+          </div>
+        </div>
+        <div class="field">
+        <label for="enColor">英文颜色 <span id="enColorValue">#DCC286</span></label>
+        <input id="enColor" type="color" value="#dcc286">
+        </div>
+        <div class="rule"></div>
+        <p class="section-label">固定输出规范</p>
+        <div class="spec">
+          <span>画布比例</span><strong>3 : 4 · 1536 × 2048 px</strong>
+          <span>鱼区</span><strong>上方 75% · 居中正方形最大范围</strong>
+          <span>标题区</span><strong>下方 25% · 双行组居中</strong>
+          <span>背景</span><strong>固定深咖啡纸纹</strong>
+          <span>文字</span><strong>嵌入字体 · 固定颜色与字距</strong>
+        </div>
+        <div class="actions">
+          <button id="exportButton" type="button">导出标准 PNG</button>
+          <button id="resetButton" class="secondary" type="button">重置</button>
+        </div>
+        <p id="status" class="status" role="status">模板已就绪；可直接导出当前锦鲤示例。</p>
+        <p class="footnote">单页本地工具，无需服务端。建议鱼素材用透明底 PNG；鱼的宽高比会自动保留，并限制在统一正方形范围内。</p>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const poster = document.querySelector("#poster");
+    const fish = document.querySelector("#fish");
+    const nameCn = document.querySelector("#nameCn");
+    const nameEn = document.querySelector("#nameEn");
+    const titleCn = document.querySelector("#titleCn");
+    const titleEn = document.querySelector("#titleEn");
+    const fishScale = document.querySelector("#fishScale");
+    const titleGap = document.querySelector("#titleGap");
+    const cnSize = document.querySelector("#cnSize");
+    const enSize = document.querySelector("#enSize");
+    const cnColor = document.querySelector("#cnColor");
+    const enColor = document.querySelector("#enColor");
+    const status = document.querySelector("#status");
+    const defaultFish = "./assets/koi.png";
+    const flipFishButton = document.querySelector("#flipFishButton");
+    const backgroundUpload = document.querySelector("#backgroundUpload");
+    const backgroundButtons = [...document.querySelectorAll("[data-background]")];
+    const backgroundPaths = {
+      espresso: "./assets/backgrounds/espresso-ochre.png",
+      olive: "./assets/backgrounds/olive-paper.png",
+      indigo: "./assets/backgrounds/indigo-paper.png",
+      cloud: "./assets/backgrounds/cloud-celadon.png",
+      thunder: "./assets/backgrounds/thunder-cinnabar.png",
+      lotus: "./assets/backgrounds/lotus-pine.png",
+      plum: "./assets/backgrounds/plum-wine.png",
+      lattice: "./assets/backgrounds/lattice-ochre.png",
+      paper: "./assets/espresso-paper.png",
+    };
+    let temporaryFishUrl = null;
+    let fishFlipped = false;
+
+    function applyFishDirection() {
+      fish.classList.toggle("is-flipped", fishFlipped);
+      status.textContent = fishFlipped ? "已水平翻转：请确认鱼嘴现在朝左。" : "当前按原始方向显示；标准方向要求鱼嘴朝左。";
+    }
+
+    function applyFishScale(value, normalize = false) {
+      if (normalize && String(value).trim() === "") value = 100;
+      const entered = Number(value);
+      if (!Number.isFinite(entered) || entered <= 0) return;
+      const percent = Math.min(140, Math.max(50, entered));
+      if (normalize) fishScale.value = String(percent);
+      const fittedSize = 70.312 * percent / 100;
+      fish.style.width = `${fittedSize}%`;
+      fish.style.height = `${fittedSize}%`;
+    }
+
+    function applyTitleGap(normalize = false) {
+      if (normalize && String(titleGap.value).trim() === "") titleGap.value = "24";
+      const entered = Number(titleGap.value);
+      if (!Number.isFinite(entered) || titleGap.value === "") return;
+      const pixels = Math.min(120, Math.max(0, entered));
+      if (normalize) titleGap.value = String(pixels);
+      titleEn.style.marginTop = `${pixels / 15.36}cqw`;
+    }
+    let temporaryBackgroundUrl = null;
+    let currentBackgroundUrl = backgroundPaths.espresso;
+
+    function setBackground(url, selectedKey = null) {
+      currentBackgroundUrl = url;
+      poster.style.backgroundImage = `url("${url}")`;
+      backgroundButtons.forEach(button => button.classList.toggle("active", button.dataset.background === selectedKey));
+      status.textContent = selectedKey ? `已切换背景：${selectedKey}` : "已载入自定义背景。";
+    }
+
+    function updateText() {
+      titleCn.textContent = nameCn.value.trim() || "鱼类名称";
+      titleEn.textContent = (nameEn.value.trim() || "ENGLISH NAME").toUpperCase();
+    }
+
+    function applyTypography() {
+      if (cnSize.value !== "" && Number(cnSize.value) > 0) {
+        titleCn.style.fontSize = `${Number(cnSize.value) / 15.36}cqw`;
+      }
+      if (enSize.value !== "" && Number(enSize.value) > 0) {
+        titleEn.style.fontSize = `${Number(enSize.value) / 15.36}cqw`;
+      }
+      titleCn.style.color = cnColor.value;
+      titleEn.style.color = enColor.value;
+      document.querySelector("#cnColorValue").textContent = cnColor.value.toUpperCase();
+      document.querySelector("#enColorValue").textContent = enColor.value.toUpperCase();
+    }
+
+    function normalizeSize(control, fallback) {
+      const minimum = Number(control.min);
+      const maximum = Number(control.max);
+      const entered = Number(control.value);
+      control.value = String(Math.min(maximum, Math.max(minimum, Number.isFinite(entered) && entered > 0 ? entered : fallback)));
+      applyTypography();
+    }
+
+    nameCn.addEventListener("input", updateText);
+    nameEn.addEventListener("input", updateText);
+    fishScale.addEventListener("input", () => applyFishScale(fishScale.value));
+    fishScale.addEventListener("change", () => applyFishScale(fishScale.value, true));
+    titleGap.addEventListener("input", () => applyTitleGap(false));
+    titleGap.addEventListener("change", () => applyTitleGap(true));
+    [cnSize, enSize].forEach(control => {
+      control.addEventListener("input", applyTypography);
+      control.addEventListener("change", () => normalizeSize(control, control === cnSize ? 120 : 50));
+    });
+    [cnColor, enColor].forEach(control => control.addEventListener("input", applyTypography));
+    applyTypography();
+
+    document.querySelector("#fishUpload").addEventListener("change", event => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      readFileAsDataURL(file).then(dataUrl => {
+        temporaryFishUrl = dataUrl;
+        fish.src = dataUrl;
+        fish.alt = `${file.name} 鱼类插画`;
+        status.textContent = "素材已载入。PNG 透明背景最干净；插画会等比缩放并保持居中。";
+      }).catch(error => {
+        status.textContent = `鱼素材读取失败：${error.message}`;
+      });
+    });
+    flipFishButton.addEventListener("click", () => { fishFlipped = !fishFlipped; applyFishDirection(); });
+    backgroundButtons.forEach(button => button.addEventListener("click", () => setBackground(backgroundPaths[button.dataset.background], button.dataset.background)));
+    backgroundUpload.addEventListener("change", event => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      readFileAsDataURL(file).then(dataUrl => {
+        temporaryBackgroundUrl = dataUrl;
+        setBackground(dataUrl);
+      }).catch(error => {
+        status.textContent = `背景图读取失败：${error.message}`;
+      });
+    });
+
+    async function exportPoster() {
+      const button = document.querySelector("#exportButton");
+      button.disabled = true;
+      status.textContent = "正在按 1536 × 2048 px 渲染…";
+      try {
+        if (location.protocol === "file:") {
+          throw new Error("请先通过本地 HTTP 服务打开模板再导出。终端进入项目根目录运行：python3 -m http.server 8765，然后打开 http://127.0.0.1:8765/template/。直接双击 index.html 会触发浏览器本地文件安全限制。 ");
+        }
+        await document.fonts.ready;
+        if (!fish.complete || !fish.naturalWidth) throw new Error("鱼素材尚未载入完成");
+        const canvas = document.createElement("canvas");
+        canvas.width = 1536;
+        canvas.height = 2048;
+        const context = canvas.getContext("2d", { alpha: false });
+        const bounds = poster.getBoundingClientRect();
+        const scaleX = canvas.width / bounds.width;
+        const scaleY = canvas.height / bounds.height;
+        const copy = (selector) => {
+          const node = document.querySelector(selector);
+          const rect = node.getBoundingClientRect();
+          const computed = getComputedStyle(node);
+          return { node, rect, style: computed };
+        };
+        const background = await loadImage(currentBackgroundUrl);
+        context.drawImage(background, 0, 0, canvas.width, canvas.height);
+
+        const fishBox = copy(".fish-zone").rect;
+        const fishStyle = getComputedStyle(fish);
+        const naturalRatio = fish.naturalWidth / fish.naturalHeight;
+        const innerWidth = fishBox.width * (parseFloat(fishStyle.width) / parseFloat(getComputedStyle(document.querySelector(".fish-zone")).width));
+        const innerHeight = fishBox.height * (parseFloat(fishStyle.height) / parseFloat(getComputedStyle(document.querySelector(".fish-zone")).height));
+        const fitScale = Math.min(innerWidth / fish.naturalWidth, innerHeight / fish.naturalHeight);
+        const drawWidth = fish.naturalWidth * fitScale * scaleX;
+        const drawHeight = fish.naturalHeight * fitScale * scaleY;
+        const drawX = ((fishBox.left - bounds.left) + (fishBox.width - drawWidth / scaleX) / 2) * scaleX;
+        const drawY = ((fishBox.top - bounds.top) + (fishBox.height - drawHeight / scaleY) / 2) * scaleY;
+        context.save();
+        context.beginPath();
+        context.rect((fishBox.left - bounds.left) * scaleX, (fishBox.top - bounds.top) * scaleY, fishBox.width * scaleX, fishBox.height * scaleY);
+        context.clip();
+        if (fishFlipped) {
+          context.save();
+          context.translate(drawX + drawWidth, drawY);
+          context.scale(-1, 1);
+          context.drawImage(fish, 0, 0, drawWidth, drawHeight);
+          context.restore();
+        } else {
+          context.drawImage(fish, drawX, drawY, drawWidth, drawHeight);
+        }
+        context.restore();
+
+        const titleBox = copy(".title-zone").rect;
+        const titleCenterX = (titleBox.left - bounds.left + titleBox.width / 2) * scaleX;
+        const titleCnRect = copy(".title-cn");
+        const titleEnRect = copy(".title-en");
+        const titleCnStyle = titleCnRect.style;
+        const titleEnStyle = titleEnRect.style;
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillStyle = titleCnStyle.color;
+        context.font = `${titleCnStyle.fontWeight} ${parseFloat(titleCnStyle.fontSize) * scaleX}px "Alimama DongFang DaKai"`;
+        context.letterSpacing = `${parseFloat(titleCnStyle.fontSize) * .13 * scaleX}px`;
+        context.fillText(nameCn.value.trim() || "鱼类名称", titleCenterX, (titleCnRect.rect.top - bounds.top + titleCnRect.rect.height / 2) * scaleY, titleBox.width * .96 * scaleX);
+        context.fillStyle = titleEnStyle.color;
+        context.font = `${titleEnStyle.fontWeight} ${parseFloat(titleEnStyle.fontSize) * scaleX}px "Alimama DongFang DaKai"`;
+        context.letterSpacing = `${parseFloat(titleEnStyle.fontSize) * .22 * scaleX}px`;
+        context.fillText((nameEn.value.trim() || "ENGLISH NAME").toUpperCase(), titleCenterX, (titleEnRect.rect.top - bounds.top + titleEnRect.rect.height / 2) * scaleY, titleBox.width * .96 * scaleX);
+
+        try {
+          context.getImageData(0, 0, 1, 1);
+        } catch (error) {
+          throw new Error(`画布被跨源图片污染，浏览器拒绝导出。若使用自定义鱼图或背景，请在网页内重新选择本地文件；内置背景请通过 HTTP 服务打开模板。${error.message ? `（${error.message}）` : ""}`);
+        }
+        const blob = await new Promise((resolve, reject) => {
+          try {
+            canvas.toBlob(value => value ? resolve(value) : reject(new Error("PNG 编码失败")), "image/png");
+          } catch (error) {
+            reject(new Error(`PNG 导出被浏览器拦截。请从本地 HTTP 服务打开模板，并在网页中重新上传自定义鱼图/背景后再试：${error.message}`));
+          }
+        });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `${(nameCn.value.trim() || "fish-poster").replace(/[\\/:*?"<>|]/g, "-")}-1536x2048.png`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        status.textContent = "导出完成：1536 × 2048 px PNG。字体和文字位置由模板固定。";
+      } catch (error) {
+        status.textContent = `导出失败：${error.message}`;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function loadImage(url) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error(`图片无法载入：${url}。请确认是通过本地 HTTP 服务打开模板，或重新选择本地上传文件。`));
+        image.src = url;
+      });
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("无法读取图片数据"));
+        reader.onerror = () => reject(reader.error || new Error("读取文件失败"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.querySelector("#exportButton").addEventListener("click", exportPoster);
+    document.querySelector("#resetButton").addEventListener("click", () => {
+      nameCn.value = "锦鲤";
+      nameEn.value = "KOI";
+      fishScale.value = "110";
+      applyFishScale(fishScale.value, true);
+      titleGap.value = "24";
+      applyTitleGap(true);
+      fish.style.width = "100%";
+      fish.style.height = "100%";
+      fishFlipped = false;
+      applyFishDirection();
+      cnSize.value = "120";
+      enSize.value = "50";
+      cnColor.value = "#bd965a";
+      enColor.value = "#dcc286";
+      applyTypography();
+      if (temporaryFishUrl) URL.revokeObjectURL(temporaryFishUrl);
+      if (temporaryBackgroundUrl) URL.revokeObjectURL(temporaryBackgroundUrl);
+      temporaryFishUrl = null;
+      temporaryBackgroundUrl = null;
+      fish.src = defaultFish;
+      document.querySelector("#fishUpload").value = "";
+      backgroundUpload.value = "";
+      setBackground(backgroundPaths.espresso, "espresso");
+      updateText();
+      status.textContent = "已恢复锦鲤默认示例。";
+    });
+  </script>
+</body>
+</html>
