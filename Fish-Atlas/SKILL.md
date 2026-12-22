@@ -1,5 +1,5 @@
 ---
-name: fish-atlas-poster
+name: fish-atlas
 description: Create and archive a consistent 3:4 vintage fish-atlas poster series for social publishing. Use when generating fish illustration posters, laying out a fish/species name in the standard template, or organizing fish artwork and per-post copy into a reusable collection.
 ---
 
@@ -9,7 +9,7 @@ description: Create and archive a consistent 3:4 vintage fish-atlas poster serie
 
 ## Dependencies and portability
 
-- Invoke this Skill directly with `$fish-atlas-poster`; it does not require another user-installed Skill.
+- Invoke this Skill directly with `$fish-atlas`; it does not require another user-installed Skill.
 - AI fish artwork comes from the image-generation tool available in the current Codex session (use `mify_image` when available). The Skill orchestrates the prompt, chroma choice, orientation check, cutout, composition, export and archive; it does not bundle or replace the image model/API. If image generation is unavailable, accept a user-provided fish source image and continue with local composition.
 - The HTML template, Alimama font, backgrounds and archive helper are bundled in this Skill. To continue a collection on another computer, install/copy the Skill and separately copy the project folder (especially `template/`, `Fish.md`, and species folders).
 - PNG export uses a modern browser and local HTTP server; do not open the template via `file://`.

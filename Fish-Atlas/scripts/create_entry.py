@@ -67,7 +67,7 @@ def main() -> int:
     root = Path(args.root).expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True)
     project_template = root / "template"
-    source_template = Path.home() / ".codex/skills/fish-atlas-poster/assets/template"
+    source_template = Path(__file__).resolve().parents[1] / "assets/template"
     if not project_template.exists():
         shutil.copytree(source_template, project_template)
     elif not project_template.is_dir():

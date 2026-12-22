@@ -1,0 +1,4 @@
+interface:
+  display_name: "鱼图志 · Fish Atlas"
+  short_description: "Create and archive standardized fish atlas posters"
+  default_prompt: "用 $fish-atlas 生成一张鱼图志海报，并归档鱼图、成品和独立的小红书文案。"

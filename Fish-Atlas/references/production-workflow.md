@@ -16,7 +16,7 @@ Use the image-generation tool exposed in the current Codex session (normally `mi
 - Generate one isolated fish, side profile, mouth/head clearly facing **left**, tail pointing right. State both ends explicitly in the prompt. Use a uniform solid chroma matte, never a checkerboard. Add a crisp thin dark contour, but do not add a poster frame.
 - Choose chroma by contrast: cyan for warm red/orange/yellow/gold fish; magenta for olive/green/silver/black fish; blue for pale fish. Do not choose green for green fish.
 - Inspect the source orientation before cutting out. If the mouth is on the right, keep the original and horizontally mirror a separate source/cutout before composition. Do not rotate 180 degrees. Inspect again after cutout and after export. Record direction values in metadata.
-- Use `scripts/extract-fish-clean.swift` for matching chroma mode. Example: `swift "$HOME/.codex/skills/fish-atlas-poster/scripts/extract-fish-clean.swift" source.png fish-cutout.png chroma-magenta 32 1`.
+- Use `scripts/extract-fish-clean.swift` for matching chroma mode. Example: `swift "scripts/extract-fish-clean.swift" source.png fish-cutout.png chroma-magenta 32 1`.
 
 ## Composition
 
@@ -54,7 +54,7 @@ Use the exact convention `中文名｜English Name｜必要后缀.ext`. Example:
 ## Archive invocation
 
 ```sh
-python3 "$HOME/.codex/skills/fish-atlas-poster/scripts/create_entry.py" \
+python3 "scripts/create_entry.py" \
   --root "$HOME/Desktop/鱼图志" \
   --name-zh '鹦嘴鱼' --name-en 'Parrotfish' \
   --post-slug 'beak-and-reef-colors' \

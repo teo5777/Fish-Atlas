@@ -1,22 +1,30 @@
 # 鱼图志 · Fish Atlas
 
-A Codex Skill for creating standardized 3:4 vintage fish-atlas posters and organizing each species' source image, cutout, final poster, and Xiaohongshu copy.
+Fish-Atlas 是一个 Codex Skill，用统一模板制作 3:4 复古鱼类图鉴海报，并整理原图、抠图、成品和小红书文案。
 
-## Install
+## 安装
 
-Copy the `fish-atlas-poster/` directory into `~/.codex/skills/`. Invoke it in Codex with `$fish-atlas-poster`.
+需要 Node.js / npm，并在终端运行：
 
-## Use
+```bash
+npx skills add https://github.com/teo5777/Fish-Atlas --skill Fish-Atlas
+```
 
-1. Generate or provide one fish image. The standard is mouth/head facing left, tail facing right, on a solid chroma matte (not a checkerboard).
-2. Use the bundled template. Default fish scale is 110%; Chinese/English title sizes are 120/50 px; title gap is 24 px. Fish scale is a direct numeric input (50–140%).
-3. From the project root, run `python3 -m http.server 8765`; open `http://127.0.0.1:8765/template/`. Do not use `file://` because browser security can block PNG export.
-4. Keep one project-wide `template/`, `Fish.md`, and one `中文名｜English Name/` folder per fish species.
+若要安装为当前用户全局可用，可添加 `--global`：
 
-## Dependencies
+```bash
+npx skills add https://github.com/teo5777/Fish-Atlas --skill Fish-Atlas --global
+```
 
-- AI source art: image-generation tool available in the current Codex session (or provide your own fish image).
-- Preview and PNG export: modern browser and Python 3 local HTTP server.
-- Bundled chroma extraction script: macOS Swift/CoreGraphics. Other operating systems need a compatible chroma-key tool.
+安装后在 Codex 中调用：`$fish-atlas`。
 
-The layout, font, backgrounds, and output size are fixed by the template; generated fish details may vary by image model/version.
+## 使用与文件结构
+
+- 项目根目录共用一个 `template/`，另有鱼种索引 `Fish.md` 和版本目录 `catalog.json`。
+- 每种鱼一个 `中文名｜English Name/` 文件夹，包含 `原图/`、`抠图/`、`成品/`、`文案/` 和 `metadata.json`。
+- 鱼嘴默认朝左；鱼体大小默认 110%，可输入 50–140%；中英文字号默认 120/50 px，行距默认 24 px。
+- 从项目根目录运行 `python3 -m http.server 8765`，再打开 `http://127.0.0.1:8765/template/`。不要用 `file://` 打开，否则浏览器可能阻止 PNG 导出。
+
+## 依赖
+
+图片生成使用当前 Codex 会话提供的图片工具；也可以上传自己的鱼图。排版导出需要现代浏览器和 Python 3。内置 Swift/CoreGraphics 抠图脚本适用于 macOS；其他系统需使用兼容的 chroma-key 工具。
