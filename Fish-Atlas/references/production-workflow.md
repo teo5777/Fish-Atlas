@@ -4,6 +4,15 @@
 
 Use the image-generation tool exposed in the current Codex session (normally `mify_image`) to create the fish-only source; this is a tool dependency, not a second Skill dependency. If unavailable, use a user-provided source image. The web template, font and background assets are bundled. PNG export requires a modern browser and local HTTP serving. The bundled Swift/CoreGraphics chroma extractor is macOS-only; on Windows/Linux choose a compatible local chroma-key/removal implementation, then validate its alpha edge before placing it in the template.
 
+## Output mode selection
+
+At the start of every request, explicitly choose one mode:
+
+- **Single mode**: one standalone fish poster plus its source, cutout, background, final image and social draft.
+- **Collection mode**: a named theme with a defined scope, planned item list/count and release order. Confirm whether fish will be generated one by one before the final progress/lighting board. Store the theme under `专题/主题名｜theme-slug/`, with `collection.json`, an optional `范围清单.md`, and a final `点亮图/` image. Individual fish editions still use their normal Chinese-English fish folders and link back to the collection.
+
+If the user mentions a topic but does not define its scope, ask for the theme name and planned range instead of assuming a collection.
+
 ## Project setup and repeat use
 
 1. Resolve the project root. Prefer the user-provided folder; for the ongoing collection use `~/Desktop/鱼图志/`.

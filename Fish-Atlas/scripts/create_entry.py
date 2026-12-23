@@ -30,6 +30,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     project_default = os.environ.get("FISH_ATLAS_PROJECT", str(Path.cwd()))
     parser.add_argument("--root", default=project_default, help="Project root; contains one global template/ and Fish.md (default: FISH_ATLAS_PROJECT or current directory)")
+    parser.add_argument("--mode", choices=["single", "collection"], default="single", help="single poster or collection edition")
+    parser.add_argument("--collection-slug", default="")
+    parser.add_argument("--collection-name", default="")
+    parser.add_argument("--collection-scope", default="")
+    parser.add_argument("--collection-items-file", help="Markdown/JSON file listing the planned collection scope")
+    parser.add_argument("--collection-board", help="Current collection progress/lighting-board image")
+    parser.add_argument("--collection-status", choices=["planned", "in-progress", "complete"], default="in-progress")
     parser.add_argument("--template", help="Optional template directory to merge into the project-wide template")
     parser.add_argument("--name-zh", required=True)
     parser.add_argument("--name-en", required=True)
@@ -50,6 +57,8 @@ def main() -> int:
     parser.add_argument("--title-gap-px", type=int, default=24)
     parser.add_argument("--background-name", default="")
     args = parser.parse_args()
+    if args.mode == "collection" and not (args.collection_slug and args.collection_name and args.collection_scope):
+        parser.error("collection mode requires --collection-slug, --collection-name and --collection-scope.")
     if not 50 <= args.fish_size_percent <= 200:
         parser.error("--fish-size-percent must be between 50 and 200.")
     if not 0 <= args.title_gap_px <= 120:
@@ -66,6 +75,43 @@ def main() -> int:
 
     root = Path(args.root).expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True)
+    catalog_path = root / "catalog.json"
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8")) if catalog_path.exists() else {"fish": [], "collections": []}
+    catalog.setdefault("fish", [])
+    catalog.setdefault("collections", [])
+    collection_dir = None
+    collection_record = None
+    if args.mode == "collection":
+        collection_dir = root / "专题" / f"{args.collection_name}｜{args.collection_slug}"
+        collection_dir.mkdir(parents=True, exist_ok=True)
+        (collection_dir / "点亮图").mkdir(exist_ok=True)
+        collection_record = {
+            "slug": args.collection_slug,
+            "name": args.collection_name,
+            "scope": args.collection_scope,
+            "status": args.collection_status,
+            "updated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        }
+        if args.collection_items_file:
+            items_file = Path(args.collection_items_file).expanduser().resolve()
+            if not items_file.is_file():
+                parser.error(f"Collection items file not found: {items_file}")
+            (collection_dir / "范围清单.md").write_text(items_file.read_text(encoding="utf-8"), encoding="utf-8")
+            collection_record["scope_file"] = "范围清单.md"
+        if args.collection_board:
+            board = Path(args.collection_board).expanduser().resolve()
+            if not board.is_file():
+                parser.error(f"Collection board not found: {board}")
+            board_target = collection_dir / "点亮图" / f"{args.collection_name}｜点亮图{board.suffix or '.png'}"
+            shutil.copy2(board, board_target)
+            collection_record["board"] = str(board_target.relative_to(collection_dir))
+        (collection_dir / "collection.json").write_text(json.dumps(collection_record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        existing_collection = next((item for item in catalog["collections"] if item.get("slug") == args.collection_slug), None)
+        if existing_collection:
+            existing_collection.update(collection_record)
+        else:
+            catalog["collections"].append(collection_record)
+        catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     project_template = root / "template"
     source_template = Path(__file__).resolve().parents[1] / "assets/template"
     if not project_template.exists():
@@ -89,8 +135,6 @@ def main() -> int:
         folder.mkdir(exist_ok=True)
 
     fish_md = root / "Fish.md"
-    catalog_path = root / "catalog.json"
-    catalog = json.loads(catalog_path.read_text(encoding="utf-8")) if catalog_path.exists() else {"fish": []}
     existing_fish = next((item for item in catalog["fish"] if item["folder"] == name_folder), None)
     if not existing_fish:
         same_name = [item for item in catalog["fish"] if slug(item.get("name_en", "")) == slug(args.name_en)]
@@ -138,6 +182,7 @@ def main() -> int:
         draft_name = f"{edition_prefix}｜小红书文案｜{safe_post}.md"
         (social_dir / draft_name).write_text(social.rstrip() + "\n", encoding="utf-8")
         edition = {
+            "mode": args.mode,
             "post_slug": safe_post,
             "headline": args.headline,
             "angle": args.angle,
@@ -153,6 +198,8 @@ def main() -> int:
             "social_copy_file": str((social_dir / draft_name).relative_to(fish_dir)),
             "social_copy": social,
         }
+        if collection_record:
+            edition["collection"] = collection_record
         existing_fish["editions"].append(edition)
         (fish_dir / "metadata.json").write_text(json.dumps({"name_zh": args.name_zh, "name_en": args.name_en, "folder": name_folder, "editions": existing_fish["editions"]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
