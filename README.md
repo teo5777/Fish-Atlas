@@ -10,6 +10,7 @@ Fish-Atlas is a Codex Skill for creating standardized 3:4 fish-atlas posters and
 - **Technical-drawing template:** Style 2 currently has one pale mint blueprint background, keeping the initial template focused while further color exploration remains open.
 - **Centered bilingual layout:** top series eyebrow/index, centered Chinese name and English name, fish centered in the middle, and optional bilingual species notes at the bottom.
 - **Fonts:** Style 2 uses the bundled `AlimamaShuHeiTi-Bold`; Style 1 retains `AlimamaDongFangDaKai`.
+- **Style 2 consistency:** keep the same image model/provider and shared prompt clauses for a series, generate on a flat magenta matte, then run the bundled extractor with `chroma-magenta 64 1 1`; the final `1` adds only a subtle outer-edge reinforcement.
 - **Editable content:** species names, optional facts, fish size/direction, title sizes/colors/gap, and custom background.
 - **Standard export:** 1536 × 2048 px (3:4) PNG. Keep generated artwork text-free and add all lettering in the template.
 - The default poster workflow does not generate or archive Xiaohongshu copy; the user controls copy separately.

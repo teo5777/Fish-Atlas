@@ -4,13 +4,14 @@ import ImageIO
 import UniformTypeIdentifiers
 
 let arguments = CommandLine.arguments
-let usage = "usage: extract-fish-clean.swift input.png output.png [background=chroma-magenta|chroma-cyan|chroma-green|chroma-blue|checker|white|gray] [threshold=24] [defringe=1]"
+let usage = "usage: extract-fish-clean.swift input.png output.png [background=chroma-magenta|chroma-cyan|chroma-green|chroma-blue|checker|white|gray] [threshold=24] [defringe=1] [outline-px=0]"
 guard arguments.count >= 3 else { fputs(usage + "\n", stderr); exit(2) }
 let inputURL = URL(fileURLWithPath: arguments[1]) as CFURL
 let outputURL = URL(fileURLWithPath: arguments[2]) as CFURL
 let backgroundMode = arguments.count > 3 ? arguments[3].lowercased() : "checker"
 let tolerance = arguments.count > 4 ? max(4, Int(arguments[4]) ?? 24) : 24
 let defringe = arguments.count > 5 ? max(0, Int(arguments[5]) ?? 1) : 1
+let outlinePixels = arguments.count > 6 ? max(0, min(16, Int(arguments[6]) ?? 0)) : 0
 
 guard let source = CGImageSourceCreateWithURL(inputURL, nil), let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { fatalError("Unable to read input image") }
 let width = image.width
@@ -181,7 +182,44 @@ for y in 0..<cropHeight {
     let targetStart = y * cropRowSize
     cropped.replaceSubrange(targetStart..<(targetStart + cropRowSize), with: pixels[sourceStart..<(sourceStart + cropRowSize)])
 }
+
+if outlinePixels > 0 {
+    let sourcePixels = cropped
+    var stroke = [Bool](repeating: false, count: cropWidth * cropHeight)
+    for y in 0..<cropHeight {
+        for x in 0..<cropWidth {
+            let sourceIndex = y * cropWidth + x
+            guard Int(sourcePixels[sourceIndex * pixelSize + 3]) > 8 else { continue }
+            for dy in -outlinePixels...outlinePixels {
+                for dx in -outlinePixels...outlinePixels where dx * dx + dy * dy <= outlinePixels * outlinePixels {
+                    let nx = x + dx, ny = y + dy
+                    if nx < 0 || nx >= cropWidth || ny < 0 || ny >= cropHeight { continue }
+                    let targetIndex = ny * cropWidth + nx
+                    if Int(sourcePixels[targetIndex * pixelSize + 3]) <= 8 { stroke[targetIndex] = true }
+                }
+            }
+        }
+    }
+    for index in stroke.indices where stroke[index] {
+        let offset = index * pixelSize
+        cropped[offset] = 0
+        cropped[offset + 1] = 0
+        cropped[offset + 2] = 0
+        cropped[offset + 3] = 255
+    }
+    for index in 0..<(cropWidth * cropHeight) {
+        let offset = index * pixelSize
+        let sourceAlpha = Int(sourcePixels[offset + 3])
+        guard sourceAlpha > 8 else { continue }
+        if stroke[index] {
+            cropped[offset] = sourcePixels[offset]
+            cropped[offset + 1] = sourcePixels[offset + 1]
+            cropped[offset + 2] = sourcePixels[offset + 2]
+            cropped[offset + 3] = 255
+        }
+    }
+}
 guard let provider = CGDataProvider(data: Data(cropped) as CFData), let output = CGImage(width: cropWidth, height: cropHeight, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: cropRowSize, space: colorSpace, bitmapInfo: bitmapInfo, provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent), let destination = CGImageDestinationCreateWithURL(outputURL, UTType.png.identifier as CFString, 1, nil) else { fatalError("Unable to encode output") }
 CGImageDestinationAddImage(destination, output, nil)
 guard CGImageDestinationFinalize(destination) else { fatalError("Unable to finalize output") }
-print("Extracted clean fish: \(cropWidth)x\(cropHeight); background=\(backgroundMode); tolerance=\(tolerance); defringe=\(defringe)")
+print("Extracted clean fish: \(cropWidth)x\(cropHeight); background=\(backgroundMode); tolerance=\(tolerance); defringe=\(defringe); outline=\(outlinePixels)px")

@@ -42,6 +42,8 @@ def main() -> int:
     parser.add_argument("--name-en", required=True)
     parser.add_argument("--post-slug", default="first-edition")
     parser.add_argument("--visual-style", choices=["style1-vintage", "style2-cute"], default="style2-cute", help="Matched fish-art, layout, font and background bundle")
+    parser.add_argument("--image-model", default="", help="Image model used for source art")
+    parser.add_argument("--image-provider", default="", help="Image generation provider used for source art")
     parser.add_argument("--headline", default="")
     parser.add_argument("--angle", default="")
     parser.add_argument("--prompt", default="")
@@ -198,6 +200,10 @@ def main() -> int:
             edition["headline"] = args.headline
         if args.angle:
             edition["angle"] = args.angle
+        if args.image_model:
+            edition["image_model"] = args.image_model
+        if args.image_provider:
+            edition["image_provider"] = args.image_provider
         if social:
             draft_name = f"{edition_prefix}｜小红书文案｜{safe_post}.md"
             (social_dir / draft_name).write_text(social.rstrip() + "\n", encoding="utf-8")
