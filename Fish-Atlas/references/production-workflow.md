@@ -8,7 +8,7 @@ Use the image-generation tool exposed in the current Codex session (normally `mi
 
 At the start of every request, explicitly choose one mode:
 
-- **Single mode**: one standalone fish poster plus its source, cutout, background, final image and social draft.
+- **Single mode**: one standalone fish poster plus its source, cutout, selected background and final image. Do not create a social draft by default.
 - **Collection mode**: a named theme with a defined scope, planned item list/count and release order. Confirm whether fish will be generated one by one before the final progress/lighting board. Store the theme under `专题/主题名｜theme-slug/`, with `collection.json`, an optional `范围清单.md`, and a final `点亮图/` image. Individual fish editions still use their normal Chinese-English fish folders and link back to the collection.
 
 If the user mentions a topic but does not define its scope, ask for the theme name and planned range instead of assuming a collection.
@@ -18,7 +18,7 @@ If the user mentions a topic but does not define its scope, ask for the theme na
 1. Resolve the project root. Prefer the user-provided folder; for the ongoing collection use `~/Desktop/鱼图志/`.
 2. At the project root keep exactly one `template/`, `Fish.md`, and `catalog.json`. If `template/` does not exist, copy the current Skill's `assets/template/` there. If it exists, update that same directory in place when the Skill template changes; do not create per-fish template copies. Preserve project-specific labels, defaults, and settings while merging template improvements.
 3. Before generating, read `Fish.md` and `catalog.json`. If the Chinese/English name pair is already present, reuse that fish's folder. Never create a second species folder because of a new post angle or new image variant.
-4. Create a new post edition inside the existing fish folder only when there is a distinct angle/copy. Keep prior files unchanged unless the user explicitly asks to replace them.
+4. Create a new edition inside the existing fish folder when the user requests another version. Keep prior files unchanged unless the user explicitly asks to replace them.
 
 ## Fish and direction
 
@@ -27,15 +27,27 @@ If the user mentions a topic but does not define its scope, ask for the theme na
 - Inspect the source orientation before cutting out. If the mouth is on the right, keep the original and horizontally mirror a separate source/cutout before composition. Do not rotate 180 degrees. Inspect again after cutout and after export. Record direction values in metadata.
 - Use `scripts/extract-fish-clean.swift` for matching chroma mode. Example: `swift "scripts/extract-fish-clean.swift" source.png fish-cutout.png chroma-magenta 32 1`.
 
+## Style selection
+
+- Select the complete style bundle **before generating the fish illustration**. Style determines the fish-art treatment, background, layout, and typography together.
+- **Style 1 — vintage fish atlas:** use a matching restrained vintage/specimen fish illustration with the existing espresso/aged-paper visual treatment, centered fish, lower bilingual title composition, and Alimama DongFang DaKai.
+- **Style 2 — cute, species-feature-led cartoon (default):** generate a separate friendly hand-drawn cartoon fish illustration for this style. Adapt proportions to the species instead of forcing a large head; preserve the silhouette, fins, markings, mouth shape, or other traits needed for recognition. Pair it with the pale mint technical-drawing background, centered layout, and Alimama ShuHeiTi Bold.
+- Never directly reuse a fish illustration generated for the other style as the final fish asset. It may be used as a species/shape reference, but generate a fresh illustration in the selected target style. Do not combine the old fish artwork with the new background/layout or vice versa.
+- For Style 2, prompt a fresh image generation from the species name and verified visual traits. Do not send a previous vintage fish image through image editing/recoloring and treat that output as the new cartoon fish. If needed, inspect prior art only to identify traits to retain in the new prompt.
+- For Style 2, keep image generation text-free and use the code template for all text. Its centered layout uses a small series eyebrow/index at top, large Chinese name with English name beneath, fish centered in the middle, and optional verified bilingual species/family notes at the bottom.
+- When a user switches styles in the template after uploading art, the app marks the existing illustration invalid for that style and disables export until a fresh target-style illustration is uploaded. The user must not be encouraged to bypass this check.
+- The three background colorways and graffiti background explored during design are not template presets yet. Do not expand the default palette/layout without user confirmation.
+- Optional taxonomy/scientific-name/descriptor fields must be verified for the current species. Remove unsupported fields instead of carrying sample values across species.
+
 ## Composition
 
 - Canvas: 1536×2048 px, 3:4 portrait.
-- Upper 75%: center fish in the fixed centered square maximum. Fit proportionally; do not crop fins/barbels/tail or distort.
+- Canvas stays 1536×2048 px (3:4). Style 1 keeps its legacy upper-75% fish zone and lower-25% title zone. Style 2 uses the template's separate centered fish zone and top/bottom type areas. Fit the target-style fish illustration proportionally; do not crop fins/barbels/tail or distort.
 - Fish-size control is a numeric percentage input only, range 50–140 (no slider). The fish zone is the full upper 75% square; the series-wide default is 110%, and 140 fits within that zone with a small safety margin. Preview and export must not clip the fish or bleed into the title area.
 - Keep the series-wide default at 110% unless the user explicitly changes it. Record the actual `--fish-size-percent` per edition.
-- Lower 25%: centered two-line title group; Chinese and English in the bundled Alimama DongFang DaKai.
+- Style 1 title: lower centered two-line group in Alimama DongFang DaKai. Style 2 title: centered Chinese and English group near the top in Alimama ShuHeiTi Bold; the footer is optional and can be removed when its facts are not verified.
 - Provide a numeric Chinese-English title gap in canvas pixels. Series-wide default remains 24 px; preserve the user's chosen value and record `--title-gap-px` in metadata.
-- Keep the current requested title defaults, colors, and background choice. Background options include the original three plus five Chinese-pattern presets: 祥云青灰, 回纹朱红, 荷花松绿, 梅花紫, 窗棂金棕. User-uploaded backgrounds are also allowed. Preview and export must use the same background.
+- Style 2 default background is `technical-mint.png`; Style 1 default background remains `espresso-ochre.png`. Keep preview and export backgrounds identical. Do not add exploratory colorways as standard presets until requested. A user-provided custom background remains allowed.
 - Keep the desktop preview sticky and sized to the viewport; on narrow/mobile screens it returns to normal page flow. If a fish appears cut in a screenshot while scrolling controls, distinguish viewport scroll from actual image clipping.
 - Open the page through local HTTP, not `file://`: from project root run `python3 -m http.server 8765` and open `http://127.0.0.1:8765/template/`. Browser local-file security can taint canvas and block `toBlob()`; the template shows a specific recovery message and checks canvas readability before encoding.
 - Export through template and inspect orientation, alpha fringe, composition, spelling, top/fins/tail boundaries, and 1536×2048 dimensions.
@@ -54,11 +66,10 @@ Use the exact convention `中文名｜English Name｜必要后缀.ext`. Example:
     ├── 抠图/鹦嘴鱼｜Parrotfish｜抠图｜edition.png
     ├── 成品/鹦嘴鱼｜Parrotfish｜成品｜edition.png
     ├── 成品/鹦嘴鱼｜Parrotfish｜背景｜edition.png
-    ├── 文案/鹦嘴鱼｜Parrotfish｜小红书文案｜edition.md
     └── metadata.json
 ```
 
-`Fish.md` is the human-readable unique-name index. `catalog.json` checks editions, headlines, angles, and exact copy. Keep these current whenever adding a species/edition. Never overwrite existing original art; version suffixes identify new outputs.
+`Fish.md` is the human-readable unique-name index. `catalog.json` tracks editions and assets. Keep these current whenever adding a species/edition. Never overwrite existing original art; version suffixes identify new outputs.
 
 ## Archive invocation
 
@@ -67,9 +78,6 @@ python3 "scripts/create_entry.py" \
   --root "$HOME/Desktop/鱼图志" \
   --name-zh '鹦嘴鱼' --name-en 'Parrotfish' \
   --post-slug 'beak-and-reef-colors' \
-  --headline '鹦嘴鱼｜嘴部形态与珊瑚礁色彩' \
-  --angle '从喙状嘴部和鳞片色彩观察形态识别' \
-  --social-copy-file '/path/to/post-draft.md' \
   --generated-art '/path/to/source.png' \
   --cutout '/path/to/cutout.png' \
   --background '/path/to/selected-background.png' \
@@ -81,4 +89,4 @@ python3 "scripts/create_entry.py" \
   --direction-flipped
 ```
 
-The script creates the global template only when absent, writes/updates one fish-named folder, uses Chinese-English filenames, appends a version rather than replacing old files, and updates `Fish.md`/`catalog.json`. It rejects duplicate edition slug, headline, angle, or exact copy. It must not snapshot/copy the global template into every fish folder.
+The script creates the global template only when absent, writes/updates one fish-named folder, uses Chinese-English filenames, appends a version rather than replacing old files, and updates `Fish.md`/`catalog.json`. Pass `--visual-style style2-cute` for the default bundle or `--visual-style style1-vintage` for the preserved vintage bundle. Its CLI retains optional headline, angle, and social-copy arguments for user-directed archive cases, but the standard workflow does not create or request them. It must not snapshot/copy the global template into every fish folder.

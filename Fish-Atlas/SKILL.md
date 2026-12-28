@@ -1,17 +1,17 @@
 ---
 name: fish-atlas
-description: Create and archive a consistent 3:4 vintage fish-atlas poster series for social publishing. Use when generating fish illustration posters, laying out a fish/species name in the standard template, or organizing fish artwork and per-post copy into a reusable collection.
+description: Create and archive 3:4 fish-atlas posters in either the preserved vintage style or the cute, species-feature-led technical-drawing style. Use when generating fish illustrations, laying out bilingual species posters, or organizing artwork into a reusable collection.
 ---
 
 # 鱼图志 · Fish Atlas
 
-用于持续制作并管理小红书复古鱼类图鉴。Each poster uses a repeatable web-template composition: AI/art source supplies only the fish illustration; code controls the background, fixed 3:4 canvas, typography, spacing, and export. Keep a complete, non-destructive archive for each social post edition.
+用于持续制作并管理鱼类图鉴。每张海报使用可复用网页模板：图像素材提供鱼体，代码负责背景、3:4 画布、字体、排版与导出。保留完整、非破坏式的单篇归档。默认不生成或归档小红书文案，文案由用户自行控制。
 
 ## Dependencies and portability
 
 - Invoke this Skill directly with `$fish-atlas`; it does not require another user-installed Skill.
 - AI fish artwork comes from the image-generation tool available in the current Codex session (use `mify_image` when available). The Skill orchestrates the prompt, chroma choice, orientation check, cutout, composition, export and archive; it does not bundle or replace the image model/API. If image generation is unavailable, accept a user-provided fish source image and continue with local composition.
-- The HTML template, Alimama font, backgrounds and archive helper are bundled in this Skill. To continue a collection on another computer, install/copy the Skill and separately copy the project folder (especially `template/`, `Fish.md`, and species folders).
+- The HTML template, Alimama fonts, backgrounds and archive helper are bundled in this Skill. To continue a collection on another computer, install/copy the Skill and separately copy the project folder (especially `template/`, `Fish.md`, and species folders).
 - PNG export uses a modern browser and local HTTP server; do not open the template via `file://`.
 - `scripts/extract-fish-clean.swift` uses Apple CoreGraphics and is macOS-specific. On Windows/Linux, use a compatible chroma-key/background-removal tool and inspect the transparent edges before export.
 - Template layout, font, colors, backgrounds and output dimensions are deterministic; exact fish artwork can vary between model versions/computers because generation depends on the image model and prompt interpretation.
@@ -19,13 +19,23 @@ description: Create and archive a consistent 3:4 vintage fish-atlas poster serie
 ## Standard workflow
 
 1. First clarify the output mode: **single** (one standalone fish poster) or **collection** (a themed multi-episode series). Do not silently choose collection mode. For collection mode, confirm the theme name, source/scope, planned item list or range, release order, and whether the user wants to generate items one by one before making the final progress/lighting board.
-2. Read `references/production-workflow.md` before making a poster. Use the bundled `assets/template/` and preserve its layout system.
-3. Ask only for missing details that block a useful result. Infer English species name where unambiguous; create a distinctive post angle/title and caption draft, but label factual claims as drafts and verify species facts before presenting them as authoritative. Include the chosen fish-size percentage in final summary; the series-wide default is 110%.
-4. Generate, cut out, orient, compose, export and archive as described in the production workflow.
-5. Read the project-root `Fish.md` before generating. One fish species has one folder named exactly `中文名｜English Name`; do not make another folder for an existing fish. In collection mode, also read the theme record and scope list before generating each episode.
-6. Every fish folder contains `原图/`, `抠图/`, `成品/`, `文案/`, and `metadata.json`. Name every file `中文名｜English Name｜必要后缀.ext`. Reuse the single project-root `template/`; never copy a new template into every fish folder.
-7. Archive every edition with `scripts/create_entry.py`, passing the output mode and, for collection mode, theme slug/name/scope/status. Report any asset not supplied or not retained.
-8. Present links to the final poster, cutout and post folder; include the copy draft, collection state and any factual items still needing review.
+2. Select the complete visual style bundle before generating fish art. Style choice controls the illustration treatment, background, layout, and typography together; do not mix assets across bundles.
+3. Read `references/production-workflow.md` before making a poster. Use the bundled `assets/template/` and preserve its layout system.
+4. Ask only for missing details that block a useful result. Infer the English species name where unambiguous. Include the selected visual style and fish-size percentage in the final summary; the series-wide default is 110%.
+5. Generate, cut out, orient, compose, export and archive as described in the production workflow.
+6. Read the project-root `Fish.md` before generating. One fish species has one folder named exactly `中文名｜English Name`; do not make another folder for an existing fish. In collection mode, also read the theme record and scope list before generating each episode.
+7. Every fish folder contains `原图/`, `抠图/`, `成品/`, and `metadata.json`. Name every file `中文名｜English Name｜必要后缀.ext`. Reuse the single project-root `template/`; never copy a new template into every fish folder.
+8. Archive every poster edition with `scripts/create_entry.py`, passing the selected visual style, output mode and, for collection mode, theme slug/name/scope/status. Report any asset not supplied or not retained.
+9. Present links to the final poster, cutout and post folder; include the selected visual style, collection state and any factual items still needing review.
+
+## Visual styles
+
+- **Style 1 — vintage fish atlas:** a complete bundle consisting of its own restrained vintage/specimen fish illustration, dark espresso/aged-paper background, centered fish placement, lower bilingual title group, and Alimama DongFang DaKai. Preserve this bundle as-is.
+- **Style 2 — cute, species-feature-led cartoon:** the new default bundle, consisting of a separately generated friendly hand-drawn cartoon fish illustration, pale mint technical-drawing background, centered layout, and Alimama ShuHeiTi Bold. Do not force a large-head/small-body ratio. Adapt proportions to each fish and make its defining morphology and markings immediately recognizable; cute must not make the species ambiguous.
+- Never take a fish illustration generated for one style and place it directly into the other style's poster as if it matched. If switching styles, use the old art only as a species/shape reference and generate a fresh fish illustration in the target style. Match the selected style in generated-art, cutout, background, and poster archive assets.
+- For a new Style 2 edition, generate the fish illustration directly in the cute/cartoon target style from the species name and verified visual traits; do not edit/recolor the previous vintage fish art into the new final asset. Prior artwork can inform which species features to preserve, but the target-style fish is a fresh generation.
+- The Style 2 base template currently uses one pale mint technical-drawing background, Alimama ShuHeiTi Bold for both Chinese and English, a centered bilingual title near the top, the fish centered in the middle, and optional bilingual species/family notes at the bottom. Keep this as the single default background/layout while the user continues exploration; do not add the other experimental colorways or graffiti treatment as presets unless requested.
+- Keep generated imagery text-free. Add accurate names and optional classification, scientific name, and short descriptors in code. Verify factual fields for each species; omit unknown details rather than inheriting the pink-salmon sample values.
 
 ## Archive layout
 
@@ -35,13 +45,12 @@ Use the user's explicit project folder when provided (for example `~/Desktop/鱼
 fish-atlas-library/
 ├── template/                     # one project-wide, updated in place
 ├── Fish.md                       # unique Chinese/English fish name index
-├── catalog.json                  # edition/headline/copy + collection records
+├── catalog.json                  # edition/assets + collection records
 ├── 专题/                          # collection theme folders and progress boards
 └── 麦穗鱼｜Topmouth Gudgeon/
     ├── 原图/                      # generated source art, never overwritten
     ├── 抠图/                      # final transparent cutout
     ├── 成品/                      # poster and selected background
-    ├── 文案/                      # per-edition Xiaohongshu draft
     └── metadata.json
 ```
 

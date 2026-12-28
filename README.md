@@ -1,30 +1,46 @@
 # 鱼图志 · Fish Atlas
 
-Fish-Atlas 是一个 Codex Skill，用统一模板制作 3:4 复古鱼类图鉴海报，并整理原图、抠图、成品和小红书文案。
+Fish-Atlas is a Codex Skill for creating standardized 3:4 fish-atlas posters and archiving source art, cutouts, backgrounds, and exports.
 
-## 安装
+## Current capabilities
 
-需要 Node.js / npm，并在终端运行：
+- **Style 1 — vintage atlas:** preserves the existing espresso-paper treatment, restrained specimen look, and lower bilingual title layout.
+- **Style 2 — cute and species-feature-led:** the new default. It keeps a friendly cartoon treatment without forcing oversized heads, and prioritizes the silhouette, fins, markings, and colors that make each fish recognizable.
+- **Style bundles stay separate:** each style has its own matching fish-art treatment, background, layout, and font. A Style 1 fish is not reused directly in a Style 2 poster; switching styles requires a fresh target-style fish illustration.
+- **Technical-drawing template:** Style 2 currently has one pale mint blueprint background, keeping the initial template focused while further color exploration remains open.
+- **Centered bilingual layout:** top series eyebrow/index, centered Chinese name and English name, fish centered in the middle, and optional bilingual species notes at the bottom.
+- **Fonts:** Style 2 uses the bundled `AlimamaShuHeiTi-Bold`; Style 1 retains `AlimamaDongFangDaKai`.
+- **Editable content:** species names, optional facts, fish size/direction, title sizes/colors/gap, and custom background.
+- **Standard export:** 1536 × 2048 px (3:4) PNG. Keep generated artwork text-free and add all lettering in the template.
+- The default poster workflow does not generate or archive Xiaohongshu copy; the user controls copy separately.
+
+## Install
+
+Requires Node.js / npm. Run:
 
 ```bash
 npx skills add https://github.com/teo5777/Fish-Atlas --skill Fish-Atlas
 ```
 
-若要安装为当前用户全局可用，可添加 `--global`：
+To install globally for the current user, add `--global`:
 
 ```bash
 npx skills add https://github.com/teo5777/Fish-Atlas --skill Fish-Atlas --global
 ```
 
-安装后在 Codex 中调用：`$fish-atlas`。
+Invoke the installed Skill in Codex as `$fish-atlas`.
 
-## 使用与文件结构
+## Use
 
-- 项目根目录共用一个 `template/`，另有鱼种索引 `Fish.md` 和版本目录 `catalog.json`。
-- 每种鱼一个 `中文名｜English Name/` 文件夹，包含 `原图/`、`抠图/`、`成品/`、`文案/` 和 `metadata.json`。
-- 鱼嘴默认朝左；鱼体大小默认 110%，可输入 50–140%；中英文字号默认 120/50 px，行距默认 24 px。
-- 从项目根目录运行 `python3 -m http.server 8765`，再打开 `http://127.0.0.1:8765/template/`。不要用 `file://` 打开，否则浏览器可能阻止 PNG 导出。
+1. Generate or provide one fish image. Standard orientation is mouth/head left, tail right; the image model should not add text.
+2. Use the project-wide `template/` to select Style 1 or Style 2, edit the bilingual name and optional verified facts, and export a poster.
+3. From the project root, run `python3 -m http.server 8765` and open `http://127.0.0.1:8765/template/`. Do not use `file://` or PNG export may be blocked by browser security.
+4. Keep one root `template/`, one root `Fish.md`, and one folder per fish named `中文名｜English Name`. Use `scripts/create_entry.py` to archive poster assets; only pass social-copy arguments when copy is explicitly requested.
 
-## 依赖
+## Requirements
 
-图片生成使用当前 Codex 会话提供的图片工具；也可以上传自己的鱼图。排版导出需要现代浏览器和 Python 3。内置 Swift/CoreGraphics 抠图脚本适用于 macOS；其他系统需使用兼容的 chroma-key 工具。
+- Codex with an image-generation tool for AI source art; a user-provided image also works.
+- Modern browser and Python 3 for local preview/export.
+- macOS for the bundled Swift/CoreGraphics chroma extractor. Other systems need a compatible chroma-key tool.
+
+Layout and typography are deterministic; generated fish artwork may vary by image model/version. Optional scientific names and species notes must be verified for the current fish rather than inherited from the sample.

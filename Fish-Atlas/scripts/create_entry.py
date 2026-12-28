@@ -41,8 +41,9 @@ def main() -> int:
     parser.add_argument("--name-zh", required=True)
     parser.add_argument("--name-en", required=True)
     parser.add_argument("--post-slug", default="first-edition")
-    parser.add_argument("--headline", required=True)
-    parser.add_argument("--angle", required=True)
+    parser.add_argument("--visual-style", choices=["style1-vintage", "style2-cute"], default="style2-cute", help="Matched fish-art, layout, font and background bundle")
+    parser.add_argument("--headline", default="")
+    parser.add_argument("--angle", default="")
     parser.add_argument("--prompt", default="")
     parser.add_argument("--social-copy", default="")
     parser.add_argument("--social-copy-file")
@@ -70,9 +71,6 @@ def main() -> int:
         if not social_file.is_file():
             parser.error(f"Social copy file not found: {social_file}")
         social = social_file.read_text(encoding="utf-8").strip()
-    if not social:
-        parser.error("Provide non-empty social copy via --social-copy or --social-copy-file.")
-
     root = Path(args.root).expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True)
     catalog_path = root / "catalog.json"
@@ -131,8 +129,10 @@ def main() -> int:
     cutout_dir = fish_dir / "抠图"
     final_dir = fish_dir / "成品"
     social_dir = fish_dir / "文案"
-    for folder in (source_dir, cutout_dir, final_dir, social_dir):
+    for folder in (source_dir, cutout_dir, final_dir):
         folder.mkdir(exist_ok=True)
+    if social:
+        social_dir.mkdir(exist_ok=True)
 
     fish_md = root / "Fish.md"
     existing_fish = next((item for item in catalog["fish"] if item["folder"] == name_folder), None)
@@ -143,15 +143,16 @@ def main() -> int:
         existing_fish = {"name_zh": args.name_zh, "name_en": args.name_en, "folder": name_folder, "editions": []}
         catalog["fish"].append(existing_fish)
 
-    normalized_copy = re.sub(r"\s+", " ", social).strip().casefold()
     for edition in existing_fish["editions"]:
         if edition.get("post_slug") == slug(args.post_slug):
             parser.error(f"This fish already has edition slug {args.post_slug!r}; choose another post-slug.")
-        if edition.get("headline", "").strip().casefold() == args.headline.strip().casefold():
+        if args.headline and edition.get("headline", "").strip().casefold() == args.headline.strip().casefold():
             parser.error(f"This headline already exists for this fish: {args.headline}")
-        previous = re.sub(r"\s+", " ", edition.get("social_copy", "")).strip().casefold()
-        if previous and previous == normalized_copy:
-            parser.error("This social copy exactly matches an existing edition for this fish.")
+        if social:
+            normalized_copy = re.sub(r"\s+", " ", social).strip().casefold()
+            previous = re.sub(r"\s+", " ", edition.get("social_copy", "")).strip().casefold()
+            if previous and previous == normalized_copy:
+                parser.error("This social copy exactly matches an existing edition for this fish.")
 
     stamp = datetime.now().astimezone().strftime("%Y%m%d-%H%M%S")
     safe_post = slug(args.post_slug)
@@ -179,13 +180,10 @@ def main() -> int:
             copy_file(args.poster, target)
             outputs["poster"] = str(target.relative_to(fish_dir))
 
-        draft_name = f"{edition_prefix}｜小红书文案｜{safe_post}.md"
-        (social_dir / draft_name).write_text(social.rstrip() + "\n", encoding="utf-8")
         edition = {
             "mode": args.mode,
             "post_slug": safe_post,
-            "headline": args.headline,
-            "angle": args.angle,
+            "visual_style": args.visual_style,
             "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
             "prompt": args.prompt,
             "direction_standard": args.direction_standard,
@@ -195,9 +193,16 @@ def main() -> int:
             "background_name": args.background_name,
             "source_art_note": args.source_art_note,
             "assets": outputs,
-            "social_copy_file": str((social_dir / draft_name).relative_to(fish_dir)),
-            "social_copy": social,
         }
+        if args.headline:
+            edition["headline"] = args.headline
+        if args.angle:
+            edition["angle"] = args.angle
+        if social:
+            draft_name = f"{edition_prefix}｜小红书文案｜{safe_post}.md"
+            (social_dir / draft_name).write_text(social.rstrip() + "\n", encoding="utf-8")
+            edition["social_copy_file"] = str((social_dir / draft_name).relative_to(fish_dir))
+            edition["social_copy"] = social
         if collection_record:
             edition["collection"] = collection_record
         existing_fish["editions"].append(edition)
