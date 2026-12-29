@@ -36,7 +36,6 @@ python3 -m http.server 8765
 
 - `index.html`：编辑器、两种风格、版式规范和 PNG 导出。
 - `assets/pink-salmon.png`：风格二默认示例的透明粉红鲑素材。
-- `assets/koi.png`：风格一原有锦鲤透明素材。
 - `assets/backgrounds/technical-mint.png`：风格二默认浅薄荷技术图纸底纹。
 - `assets/backgrounds/style2-grid-light.svg`：风格二浅色细网格底纹。
 - `assets/backgrounds/style2-grid-color.svg`：风格二中低饱和度彩色网格底纹。
@@ -44,5 +43,4 @@ python3 -m http.server 8765
 - `assets/fonts/AlimamaShuHeiTi-Bold.woff2`：风格二中英字体。
 - `assets/fonts/AlimamaDongFangDaKai-Regular.woff2`：风格一中英字体。
 - `assets/fonts/LICENSE-AlimamaShuHeiTi.txt`：数黑体授权声明。
-- `koi-example.png`：风格一原有复古锦鲤样张。
-- `style2-example.png`：风格二粉红鲑技术图纸样张。
+- `../examples/flowerbone-poster-3x4.png`：按当前风格二模板生成的最新花骨鱼海报示例。

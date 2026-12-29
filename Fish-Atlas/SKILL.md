@@ -68,4 +68,4 @@ In collection mode, additionally keep `专题/主题名｜theme-slug/collection.
 - Collision-safe archive and duplicate checks: `scripts/create_entry.py`.
 - Cutout helper for suitable flat mattes: `scripts/extract-fish-swift.swift`.
 - Preferred solid-chroma plus legacy checkerboard/white/gray matte extraction and defringe: `scripts/extract-fish-clean.swift`.
-- Current project snapshots: `assets/examples/`; persistent user archive: `~/Documents/Codex/fish-atlas-library/`.
+- Latest approved poster example: `assets/examples/flowerbone-poster-3x4.png`; persistent user archive: `~/Documents/Codex/fish-atlas-library/`.
