@@ -57,6 +57,12 @@
     .poster[data-style="style1-vintage"] {
       background: #2b1b10 url("./assets/backgrounds/espresso-ochre.png") center / 100% 100% no-repeat;
     }
+    .poster[data-background="style2-grid-light"] {
+      background-image: url("./assets/backgrounds/style2-grid-light.svg");
+    }
+    .poster[data-background="style2-grid-color"] {
+      background-image: url("./assets/backgrounds/style2-grid-color.svg");
+    }
     .fish-zone {
       position: absolute;
       left: 0; top: 25%; width: 100%; height: 50%;
@@ -107,16 +113,35 @@
     .poster[data-style="style1-vintage"] .title-zone { left: 10%; top: 75%; width: 80%; height: 25%; padding-bottom: 1.2%; }
     .poster[data-style="style1-vintage"] .title-cn { color: #bd965a; font: 400 4.948cqw/1.16 "Alimama DongFang DaKai", serif; letter-spacing: .13em; text-indent: .13em; text-shadow: 0 1px 1px rgba(255,231,181,.09); }
     .poster[data-style="style1-vintage"] .title-en { margin-top: clamp(4px, .9vw, 9px); color: #dcc286; font: 400 1.823cqw/1.25 "Alimama DongFang DaKai", serif; letter-spacing: .22em; text-indent: .22em; }
-    .poster[data-style="style1-vintage"] .title-rule, .poster[data-style="style1-vintage"] .poster-meta, .poster[data-style="style1-vintage"] .poster-info { display: none; }
-    .poster-meta { position: absolute; top: 5.5%; left: 8%; right: 8%; display: flex; justify-content: space-between; color: #58848a; font: 700 1.45cqw/1.3 "Alimama ShuHeiTi", sans-serif; letter-spacing: .16em; }
-    .poster-info { position: absolute; left: 8%; right: 8%; bottom: 5.7%; display: flex; justify-content: center; gap: 1.2cqw; align-items: center; color: #244650; font-family: "Alimama ShuHeiTi", sans-serif; text-align: center; }
+    .poster[data-style="style1-vintage"] .title-rule, .poster[data-style="style1-vintage"] .poster-info { display: none; }
+    .poster[data-style="style2-cute"] .fish-zone { top: 7%; height: 61%; }
+    .poster[data-style="style2-cute"] .title-zone {
+      left: 8%; top: 68%; width: 84%; height: 21%; display: block; text-align: left;
+    }
+    .poster[data-style="style2-cute"] .title-cn {
+      position: absolute; left: 0; bottom: 24%; color: #173944; font-size: 9.2cqw;
+      line-height: 1; letter-spacing: .02em; text-indent: 0; text-align: left;
+    }
+    .poster[data-style="style2-cute"] .title-en {
+      position: absolute; right: 0; bottom: 29%; margin-top: 0; color: #43828b;
+      font-size: 3.1cqw; line-height: 1.1; letter-spacing: .13em; text-indent: .13em; text-align: right;
+    }
+    .poster[data-style="style2-cute"] .title-rule {
+      position: absolute; left: 0; bottom: 17%; width: 18%; height: .45cqw; margin-top: 0; background: #e4858c;
+    }
+    .poster-info {
+      position: absolute; left: 8%; right: 8%; bottom: 4.2%; height: 9%; display: grid;
+      grid-template-columns: 1fr 1fr; gap: 5%; align-items: end; color: #244650;
+      font-family: "Alimama ShuHeiTi", sans-serif;
+    }
     .poster-info[hidden] { display: none; }
-    .info-left { border-right: .45cqw solid #e4858c; padding-right: 1.4cqw; }
-    .info-label { color: #58848a; font-size: 1.25cqw; letter-spacing: .13em; }
-    .info-cn { margin-top: .45cqw; font-size: 1.75cqw; }
-    .info-right { text-align: left; }
-    .info-latin { font-size: 1.5cqw; letter-spacing: .035em; }
-    .info-en { margin-top: .35cqw; color: #58848a; font-size: 1.1cqw; letter-spacing: .04em; }
+    .info-left { min-width: 0; border: 0; padding: 0; text-align: left; }
+    .info-cn { overflow: hidden; font-size: 1.65cqw; line-height: 1.3; letter-spacing: .04em; white-space: nowrap; }
+    .info-right { min-width: 0; text-align: right; }
+    .info-en { overflow: hidden; color: #58848a; font-size: 1.15cqw; line-height: 1.3; letter-spacing: .04em; white-space: nowrap; }
+    .poster[data-style="style2-cute"] .poster-info::before {
+      content: ""; position: absolute; left: 0; right: 0; top: -1.3cqw; height: 1px; background: rgba(67,130,139,.28);
+    }
     .controls { position: sticky; top: 18px; padding: 20px; border: 1px solid var(--line); background: rgba(247, 244, 233, .96); color: #244650; box-shadow: 0 16px 42px rgba(34,58,58,.14); }
     .section-label { margin: 0 0 15px; color: #43828b; font-size: 11px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
     .field { margin: 0 0 15px; }
@@ -144,7 +169,7 @@
     .background-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .background-grid button { min-height: 38px; border-color: rgba(37,74,82,.25); background: transparent; color: #315e67; font-size: 11px; letter-spacing: .02em; }
     .background-grid button.active { border-color: #43828b; background: #dcebe5; color: #183b44; }
-    body[data-style="style2-cute"] .background-grid [data-background]:not([data-background="technical"]) { display: none; }
+    body[data-style="style2-cute"] .background-grid [data-background]:not([data-background="technical"], [data-background="style2-grid-light"], [data-background="style2-grid-color"]) { display: none; }
     input[type="file"]::file-selector-button { margin-right: 10px; border: 1px solid rgba(37,74,82,.25); background: #e4eee8; color: #244650; padding: 5px 8px; border-radius: 2px; }
     .range-row { display: grid; grid-template-columns: 1fr 56px; gap: 11px; align-items: center; }
     input[type="range"] { width: 100%; accent-color: #be965d; }
@@ -181,8 +206,7 @@
 
     <section class="layout">
       <div class="preview-stage">
-        <article id="poster" class="poster" data-style="style2-cute" aria-label="粉红鲑技术图纸风格海报预览">
-          <div class="poster-meta"><span>FISH ATLAS / FIELD STUDY</span><span id="posterIndex">SPECIMEN 003</span></div>
+        <article id="poster" class="poster" data-style="style2-cute" data-background="technical" aria-label="粉红鲑技术图纸风格海报预览">
           <div class="fish-zone"><img id="fish" class="fish" src="./assets/pink-salmon.png" alt="卡通粉红鲑插画"></div>
           <div class="title-zone">
             <div id="titleCn" class="title-cn">粉红鲑</div>
@@ -190,8 +214,8 @@
             <div class="title-rule"></div>
           </div>
           <div class="poster-info">
-            <div class="info-left"><div id="familyEn" class="info-label">PACIFIC SALMON</div><div id="familyCn" class="info-cn">太平洋鲑属 · 洄游鱼类</div></div>
-            <div class="info-right"><div id="latinName" class="info-latin">Oncorhynchus gorbuscha</div><div id="descriptor" class="info-en">A Pacific salmon species</div></div>
+            <div class="info-left"><div id="supplement" class="info-cn">太平洋鲑属 · 洄游鱼类</div></div>
+            <div class="info-right"><div id="descriptor" class="info-en">A Pacific salmon species</div></div>
           </div>
         </article>
       </div>
@@ -215,20 +239,8 @@
           <input id="nameEn" type="text" value="Pink Salmon" maxlength="28">
         </div>
         <div class="field">
-          <label for="familyCnInput">分类 / 习性（中文） <span>可留空</span></label>
-          <input id="familyCnInput" type="text" value="太平洋鲑属 · 洄游鱼类" maxlength="32">
-        </div>
-        <div class="field">
-          <label for="familyEnInput">分类标签（英文） <span>可留空</span></label>
-          <input id="familyEnInput" type="text" value="PACIFIC SALMON" maxlength="32">
-        </div>
-        <div class="field">
-          <label for="specimenInput">系列编号 <span>可留空</span></label>
-          <input id="specimenInput" type="text" value="SPECIMEN 003" maxlength="24">
-        </div>
-        <div class="field">
-          <label for="latinInput">学名 / 补充信息 <span>先核对事实</span></label>
-          <input id="latinInput" type="text" value="Oncorhynchus gorbuscha" maxlength="48">
+          <label for="supplementInput">补充信息 <span>只保留这一项</span></label>
+          <input id="supplementInput" type="text" value="太平洋鲑属 · 洄游鱼类" maxlength="48">
         </div>
         <div class="field">
           <label for="descriptorInput">英文短说明 <span>可留空</span></label>
@@ -250,6 +262,8 @@
           <label>背景预设 <span>可随时切换</span></label>
           <div class="background-grid">
             <button type="button" data-background="technical" class="active">浅薄荷图纸</button>
+            <button type="button" data-background="style2-grid-light">浅色网格</button>
+            <button type="button" data-background="style2-grid-color">彩色网格</button>
             <button type="button" data-background="espresso">深咖啡</button>
             <button type="button" data-background="olive">橄榄绿</button>
             <button type="button" data-background="indigo">靛蓝灰</button>
@@ -303,9 +317,9 @@
         <p class="section-label">固定输出规范</p>
         <div class="spec">
           <span>画布比例</span><strong>3 : 4 · 1536 × 2048 px</strong>
-          <span>风格二</span><strong>鱼体居中 · 标题上方 · 信息底部</strong>
+          <span>风格二</span><strong>鱼体上方 · 四字段下方错落</strong>
           <span>风格一</span><strong>鱼体上方 · 标题底部</strong>
-          <span>默认背景</span><strong>浅薄荷技术图纸</strong>
+          <span>默认背景</span><strong>浅色技术图纸 · 三款可选</strong>
           <span>风格二字体</span><strong>阿里妈妈数黑体</strong>
         </div>
         <div class="actions">
@@ -323,10 +337,7 @@
     const fish = document.querySelector("#fish");
     const nameCn = document.querySelector("#nameCn");
     const nameEn = document.querySelector("#nameEn");
-    const familyCnInput = document.querySelector("#familyCnInput");
-    const familyEnInput = document.querySelector("#familyEnInput");
-    const specimenInput = document.querySelector("#specimenInput");
-    const latinInput = document.querySelector("#latinInput");
+    const supplementInput = document.querySelector("#supplementInput");
     const descriptorInput = document.querySelector("#descriptorInput");
     const styleSelect = document.querySelector("#styleSelect");
     const titleCn = document.querySelector("#titleCn");
@@ -345,6 +356,8 @@
     const backgroundButtons = [...document.querySelectorAll("[data-background]")];
     const backgroundPaths = {
       technical: "./assets/backgrounds/technical-mint.png",
+      "style2-grid-light": "./assets/backgrounds/style2-grid-light.svg",
+      "style2-grid-color": "./assets/backgrounds/style2-grid-color.svg",
       espresso: "./assets/backgrounds/espresso-ochre.png",
       olive: "./assets/backgrounds/olive-paper.png",
       indigo: "./assets/backgrounds/indigo-paper.png",
@@ -427,6 +440,7 @@
     function setBackground(url, selectedKey = null, announce = true) {
       currentBackgroundUrl = url;
       poster.style.backgroundImage = `url("${url}")`;
+      poster.dataset.background = selectedKey || "custom";
       backgroundButtons.forEach(button => button.classList.toggle("active", button.dataset.background === selectedKey));
       if (announce) status.textContent = selectedKey ? `已切换背景：${selectedKey}` : "已载入自定义背景。";
     }
@@ -434,12 +448,9 @@
     function updateText() {
       titleCn.textContent = nameCn.value.trim() || "鱼类名称";
       titleEn.textContent = (nameEn.value.trim() || "ENGLISH NAME").toUpperCase();
-      document.querySelector("#familyCn").textContent = familyCnInput.value.trim();
-      document.querySelector("#familyEn").textContent = familyEnInput.value.trim().toUpperCase();
-      document.querySelector("#posterIndex").textContent = specimenInput.value.trim().toUpperCase();
-      document.querySelector("#latinName").textContent = latinInput.value.trim();
+      document.querySelector("#supplement").textContent = supplementInput.value.trim();
       document.querySelector("#descriptor").textContent = descriptorInput.value.trim();
-      document.querySelector(".poster-info").hidden = ![familyCnInput.value, familyEnInput.value, latinInput.value, descriptorInput.value].some(value => value.trim());
+      document.querySelector(".poster-info").hidden = ![supplementInput.value, descriptorInput.value].some(value => value.trim());
     }
 
     function applyTypography() {
@@ -463,7 +474,7 @@
       applyTypography();
     }
 
-    [nameCn, nameEn, familyCnInput, familyEnInput, specimenInput, latinInput, descriptorInput].forEach(control => control.addEventListener("input", updateText));
+    [nameCn, nameEn, supplementInput, descriptorInput].forEach(control => control.addEventListener("input", updateText));
     styleSelect.addEventListener("change", () => applyStyle(styleSelect.value));
     fishScale.addEventListener("input", () => applyFishScale(fishScale.value));
     fishScale.addEventListener("change", () => applyFishScale(fishScale.value, true));
@@ -590,7 +601,7 @@
         };
         drawText(".title-cn", nameCn.value.trim() || "鱼类名称");
         drawText(".title-en", (nameEn.value.trim() || "ENGLISH NAME").toUpperCase());
-        [".poster-meta span:first-child", "#posterIndex", "#familyEn", "#familyCn", "#latinName", "#descriptor"].forEach(selector => {
+        ["#supplement", "#descriptor"].forEach(selector => {
           const node = document.querySelector(selector);
           drawText(selector, node.textContent.trim());
         });
@@ -599,10 +610,10 @@
           context.fillStyle = rule.style.backgroundColor;
           context.fillRect((rule.rect.left - bounds.left) * scaleX, (rule.rect.top - bounds.top) * scaleY, rule.rect.width * scaleX, rule.rect.height * scaleY);
         }
-        const infoRule = copy(".info-left");
+        const infoBox = copy(".poster-info");
         if (currentStyle === "style2-cute" && !document.querySelector(".poster-info").hidden) {
-          context.fillStyle = "#e4858c";
-          context.fillRect((infoRule.rect.right - bounds.left - 4) * scaleX, (infoRule.rect.top - bounds.top) * scaleY, 5 * scaleX, infoRule.rect.height * scaleY);
+          context.fillStyle = "rgba(67,130,139,.28)";
+          context.fillRect((infoBox.rect.left - bounds.left) * scaleX, (infoBox.rect.top - bounds.top - 1) * scaleY, infoBox.rect.width * scaleX, 1 * scaleY);
         }
 
         try {
@@ -652,10 +663,7 @@
     document.querySelector("#resetButton").addEventListener("click", () => {
       nameCn.value = "粉红鲑";
       nameEn.value = "Pink Salmon";
-      familyCnInput.value = "太平洋鲑属 · 洄游鱼类";
-      familyEnInput.value = "PACIFIC SALMON";
-      specimenInput.value = "SPECIMEN 003";
-      latinInput.value = "Oncorhynchus gorbuscha";
+      supplementInput.value = "太平洋鲑属 · 洄游鱼类";
       descriptorInput.value = "A Pacific salmon species";
       fishScale.value = "110";
       applyFishScale(fishScale.value, true);
@@ -684,6 +692,7 @@
       temporaryBackgroundUrl = null;
       styleSelect.value = "style2-cute";
       poster.dataset.style = "style2-cute";
+      poster.dataset.background = "technical";
       applyFishScale(fishScale.value, true);
       setBackground(backgroundPaths.technical, "technical");
       document.querySelector("#exportButton").disabled = false;

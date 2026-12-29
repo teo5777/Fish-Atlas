@@ -7,11 +7,11 @@ Fish-Atlas is a Codex Skill for creating standardized 3:4 fish-atlas posters and
 - **Style 1 — vintage atlas:** preserves the existing espresso-paper treatment, restrained specimen look, and lower bilingual title layout.
 - **Style 2 — cute and species-feature-led:** the new default. It keeps a friendly cartoon treatment without forcing oversized heads, and prioritizes the silhouette, fins, markings, and colors that make each fish recognizable.
 - **Style bundles stay separate:** each style has its own matching fish-art treatment, background, layout, and font. A Style 1 fish is not reused directly in a Style 2 poster; switching styles requires a fresh target-style fish illustration.
-- **Technical-drawing template:** Style 2 currently has one pale mint blueprint background, keeping the initial template focused while further color exploration remains open.
-- **Centered bilingual layout:** top series eyebrow/index, centered Chinese name and English name, fish centered in the middle, and optional bilingual species notes at the bottom.
+- **Style 2 content and layout:** exactly four fields — Chinese name, English name, supplemental information, and short English description. The fish remains above; names form a staggered lower group and the two supporting fields sit below.
+- **Style 2 backgrounds:** light technical drawing, light grid, or moderately saturated color grid.
 - **Fonts:** Style 2 uses the bundled `AlimamaShuHeiTi-Bold`; Style 1 retains `AlimamaDongFangDaKai`.
 - **Style 2 consistency:** keep the same image model/provider and shared prompt clauses for a series, generate on a flat magenta matte, then run the bundled extractor with `chroma-magenta 64 1 1`; the final `1` adds only a subtle outer-edge reinforcement.
-- **Editable content:** species names, optional facts, fish size/direction, title sizes/colors/gap, and custom background.
+- **Editable content:** the four approved text fields, fish size/direction, title sizes/colors/gap, and custom background.
 - **Standard export:** 1536 × 2048 px (3:4) PNG. Keep generated artwork text-free and add all lettering in the template.
 - The default poster workflow does not generate or archive Xiaohongshu copy; the user controls copy separately.
 
@@ -34,7 +34,7 @@ Invoke the installed Skill in Codex as `$fish-atlas`.
 ## Use
 
 1. Generate or provide one fish image. Standard orientation is mouth/head left, tail right; the image model should not add text.
-2. Use the project-wide `template/` to select Style 1 or Style 2, edit the bilingual name and optional verified facts, and export a poster.
+2. Use the project-wide `template/` to select Style 1 or Style 2. Style 2 accepts only the Chinese name, English name, supplemental information, and short English description.
 3. From the project root, run `python3 -m http.server 8765` and open `http://127.0.0.1:8765/template/`. Do not use `file://` or PNG export may be blocked by browser security.
 4. Keep one root `template/`, one root `Fish.md`, and one folder per fish named `中文名｜English Name`. Use `scripts/create_entry.py` to archive poster assets; only pass social-copy arguments when copy is explicitly requested.
 
@@ -44,4 +44,4 @@ Invoke the installed Skill in Codex as `$fish-atlas`.
 - Modern browser and Python 3 for local preview/export.
 - macOS for the bundled Swift/CoreGraphics chroma extractor. Other systems need a compatible chroma-key tool.
 
-Layout and typography are deterministic; generated fish artwork may vary by image model/version. Optional scientific names and species notes must be verified for the current fish rather than inherited from the sample.
+Layout and typography are deterministic; generated fish artwork may vary by image model/version. Verify supplemental information for the current fish rather than inheriting sample text.
