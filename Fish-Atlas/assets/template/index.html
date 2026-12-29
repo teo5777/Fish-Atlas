@@ -113,35 +113,33 @@
     .poster[data-style="style1-vintage"] .title-zone { left: 10%; top: 75%; width: 80%; height: 25%; padding-bottom: 1.2%; }
     .poster[data-style="style1-vintage"] .title-cn { color: #bd965a; font: 400 4.948cqw/1.16 "Alimama DongFang DaKai", serif; letter-spacing: .13em; text-indent: .13em; text-shadow: 0 1px 1px rgba(255,231,181,.09); }
     .poster[data-style="style1-vintage"] .title-en { margin-top: clamp(4px, .9vw, 9px); color: #dcc286; font: 400 1.823cqw/1.25 "Alimama DongFang DaKai", serif; letter-spacing: .22em; text-indent: .22em; }
-    .poster[data-style="style1-vintage"] .title-rule, .poster[data-style="style1-vintage"] .poster-info { display: none; }
-    .poster[data-style="style2-cute"] .fish-zone { top: 7%; height: 61%; }
+    .poster[data-style="style1-vintage"] .title-rule { display: none; }
+    .poster[data-style="style1-vintage"] .poster-info { display: contents; }
+    .poster[data-style="style1-vintage"] #descriptor, .poster[data-style="style1-vintage"] #supplement { display: none; }
+    .poster[data-style="style2-cute"] .fish-zone { top: 0; height: 75%; }
     .poster[data-style="style2-cute"] .title-zone {
-      left: 8%; top: 68%; width: 84%; height: 21%; display: block; text-align: left;
+      left: 9%; top: 75%; width: 82%; height: 22%; display: grid;
+      grid-template-columns: 34% minmax(0, 1fr); column-gap: 5%; align-items: center;
     }
     .poster[data-style="style2-cute"] .title-cn {
-      position: absolute; left: 0; bottom: 24%; color: #173944; font-size: 9.2cqw;
-      line-height: 1; letter-spacing: .02em; text-indent: 0; text-align: left;
+      position: static; color: #173944; font-size: 7.5cqw;
+      line-height: 1.12; letter-spacing: .02em; text-indent: 0; text-align: left;
     }
     .poster[data-style="style2-cute"] .title-en {
-      position: absolute; right: 0; bottom: 29%; margin-top: 0; color: #43828b;
-      font-size: 3.1cqw; line-height: 1.1; letter-spacing: .13em; text-indent: .13em; text-align: right;
+      position: static; max-width: 100%; margin: 0; color: #173944;
+      font-size: 2.45cqw; line-height: 1.2; letter-spacing: .1em; text-indent: .1em; text-align: left;
     }
     .poster[data-style="style2-cute"] .title-rule {
-      position: absolute; left: 0; bottom: 17%; width: 18%; height: .45cqw; margin-top: 0; background: #e4858c;
+      position: static; width: 100%; height: .35cqw; min-height: 2px; margin: .55cqw 0 0; background: #e4858c;
     }
     .poster-info {
-      position: absolute; left: 8%; right: 8%; bottom: 4.2%; height: 9%; display: grid;
-      grid-template-columns: 1fr 1fr; gap: 5%; align-items: end; color: #244650;
-      font-family: "Alimama ShuHeiTi", sans-serif;
+      position: static; min-width: 0; display: flex; flex-direction: column; gap: 1.05cqw;
+      align-items: stretch; color: #244650; font-family: "Alimama ShuHeiTi", sans-serif;
     }
     .poster-info[hidden] { display: none; }
-    .info-left { min-width: 0; border: 0; padding: 0; text-align: left; }
-    .info-cn { overflow: hidden; font-size: 1.65cqw; line-height: 1.3; letter-spacing: .04em; white-space: nowrap; }
-    .info-right { min-width: 0; text-align: right; }
-    .info-en { overflow: hidden; color: #58848a; font-size: 1.15cqw; line-height: 1.3; letter-spacing: .04em; white-space: nowrap; }
-    .poster[data-style="style2-cute"] .poster-info::before {
-      content: ""; position: absolute; left: 0; right: 0; top: -1.3cqw; height: 1px; background: rgba(67,130,139,.28);
-    }
+    .poster[data-style="style2-cute"] .poster-info .info-cn { overflow: hidden; color: #58848a; font-size: 1.65cqw; line-height: 1.25; letter-spacing: .04em; white-space: nowrap; }
+    .poster[data-style="style2-cute"] .poster-info .info-en { overflow: hidden; color: #58848a; font-size: 1.55cqw; line-height: 1.25; letter-spacing: .035em; white-space: nowrap; }
+    .poster[data-style="style2-cute"] .poster-info > [hidden] { display: none; }
     .controls { position: sticky; top: 18px; padding: 20px; border: 1px solid var(--line); background: rgba(247, 244, 233, .96); color: #244650; box-shadow: 0 16px 42px rgba(34,58,58,.14); }
     .section-label { margin: 0 0 15px; color: #43828b; font-size: 11px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
     .field { margin: 0 0 15px; }
@@ -210,12 +208,12 @@
           <div class="fish-zone"><img id="fish" class="fish" src="./assets/pink-salmon.png" alt="卡通粉红鲑插画"></div>
           <div class="title-zone">
             <div id="titleCn" class="title-cn">粉红鲑</div>
-            <div id="titleEn" class="title-en">PINK SALMON</div>
-            <div class="title-rule"></div>
-          </div>
-          <div class="poster-info">
-            <div class="info-left"><div id="supplement" class="info-cn">太平洋鲑属 · 洄游鱼类</div></div>
-            <div class="info-right"><div id="descriptor" class="info-en">A Pacific salmon species</div></div>
+            <div class="poster-info">
+              <div id="titleEn" class="title-en">PINK SALMON</div>
+              <div id="descriptor" class="info-en">A Pacific salmon species</div>
+              <div id="supplement" class="info-cn">太平洋鲑属 · 洄游鱼类</div>
+              <div class="title-rule"></div>
+            </div>
           </div>
         </article>
       </div>
@@ -225,26 +223,26 @@
         <div class="field">
           <label for="styleSelect">海报风格 <span>风格二默认 · 风格一保留</span></label>
           <select id="styleSelect">
-            <option value="style2-cute" selected>风格二 · 可爱技术图纸</option>
+          <option value="style2-cute" selected>风格二 · 手绘涂鸦图鉴</option>
             <option value="style1-vintage">风格一 · 复古图鉴</option>
           </select>
         </div>
         <p class="section-label">海报内容</p>
         <div class="field">
-          <label for="nameCn">中文名称 <span>风格二使用阿里妈妈数黑体</span></label>
+          <label for="nameCn">中文名称 <span>下方信息组左侧</span></label>
           <input id="nameCn" type="text" value="粉红鲑" maxlength="14">
         </div>
         <div class="field">
-          <label for="nameEn">英文名称 <span>中英文字体随风格切换</span></label>
+          <label for="nameEn">英文名称 <span>右侧信息第 1 行</span></label>
           <input id="nameEn" type="text" value="Pink Salmon" maxlength="28">
         </div>
         <div class="field">
-          <label for="supplementInput">补充信息 <span>只保留这一项</span></label>
-          <input id="supplementInput" type="text" value="太平洋鲑属 · 洄游鱼类" maxlength="48">
+          <label for="descriptorInput">英文补充信息 <span>英文名下方</span></label>
+          <input id="descriptorInput" type="text" value="A Pacific salmon species" maxlength="48">
         </div>
         <div class="field">
-          <label for="descriptorInput">英文短说明 <span>可留空</span></label>
-          <input id="descriptorInput" type="text" value="A Pacific salmon species" maxlength="48">
+          <label for="supplementInput">中文补充信息 <span>英文说明下方</span></label>
+          <input id="supplementInput" type="text" value="太平洋鲑属 · 洄游鱼类" maxlength="48">
         </div>
         <div class="field">
           <label for="fishUpload">当前风格鱼类插画 <span>切换风格后需重新制作并上传</span></label>
@@ -285,7 +283,7 @@
         <div class="rule"></div>
         <p class="section-label">文字样式</p>
         <div class="field">
-          <label for="titleGap">中英文字间距 <span>标准画布像素</span></label>
+          <label for="titleGap">风格一标题间距 <span>标准画布像素</span></label>
           <div class="number-row">
             <input id="titleGap" type="number" min="0" max="120" value="24" step="1" inputmode="numeric">
             <span>px</span>
@@ -317,7 +315,7 @@
         <p class="section-label">固定输出规范</p>
         <div class="spec">
           <span>画布比例</span><strong>3 : 4 · 1536 × 2048 px</strong>
-          <span>风格二</span><strong>鱼体上方 · 四字段下方错落</strong>
+          <span>风格二</span><strong>鱼体上方 · 左名右三行</strong>
           <span>风格一</span><strong>鱼体上方 · 标题底部</strong>
           <span>默认背景</span><strong>浅色技术图纸 · 三款可选</strong>
           <span>风格二字体</span><strong>阿里妈妈数黑体</strong>
@@ -381,7 +379,7 @@
       if (!Number.isFinite(entered) || entered <= 0) return;
       const percent = Math.min(140, Math.max(50, entered));
       if (normalize) fishScale.value = String(percent);
-      const fittedSize = (currentStyle === "style1-vintage" ? 70.312 : 81.8) * percent / 100;
+      const fittedSize = 70.312 * percent / 100;
       fish.style.width = `${fittedSize}%`;
       fish.style.height = `${fittedSize}%`;
     }
@@ -392,7 +390,7 @@
       if (!Number.isFinite(entered) || titleGap.value === "") return;
       const pixels = Math.min(120, Math.max(0, entered));
       if (normalize) titleGap.value = String(pixels);
-      titleEn.style.marginTop = `${pixels / 15.36}cqw`;
+      titleEn.style.marginTop = currentStyle === "style1-vintage" ? `${pixels / 15.36}cqw` : "0px";
     }
     let temporaryBackgroundUrl = null;
     let currentBackgroundUrl = backgroundPaths.technical;
@@ -421,11 +419,11 @@
         fishScale.value = "110";
         applyFishScale(fishScale.value, true);
       } else {
-        cnSize.value = "160";
-        enSize.value = "50";
+        cnSize.value = "120";
+        enSize.value = "38";
         cnColor.value = "#173944";
         enColor.value = "#43828b";
-        fishScale.value = "110";
+        fishScale.value = "100";
         applyFishScale(fishScale.value, true);
       }
       applyTypography();
@@ -433,7 +431,7 @@
       document.querySelector("#enColorValue").textContent = enColor.value.toUpperCase();
       status.textContent = changed
         ? "已切换完整风格组合；背景已同步。请为当前鱼种按此风格重新生成并上传插画后再导出。"
-        : style === "style1-vintage" ? "风格一：复古图鉴与原配旧纸背景。" : "风格二：特征优先卡通与浅薄荷技术图纸背景。";
+        : style === "style1-vintage" ? "风格一：复古图鉴与原配旧纸背景。" : "风格二：鱼体在上，下方左侧中文名，右侧三行信息。";
     }
 
     function setBackground(url, selectedKey = null, announce = true) {
@@ -449,7 +447,8 @@
       titleEn.textContent = (nameEn.value.trim() || "ENGLISH NAME").toUpperCase();
       document.querySelector("#supplement").textContent = supplementInput.value.trim();
       document.querySelector("#descriptor").textContent = descriptorInput.value.trim();
-      document.querySelector(".poster-info").hidden = ![supplementInput.value, descriptorInput.value].some(value => value.trim());
+      document.querySelector("#supplement").hidden = !supplementInput.value.trim();
+      document.querySelector("#descriptor").hidden = !descriptorInput.value.trim();
     }
 
     function applyTypography() {
@@ -609,12 +608,6 @@
           context.fillStyle = rule.style.backgroundColor;
           context.fillRect((rule.rect.left - bounds.left) * scaleX, (rule.rect.top - bounds.top) * scaleY, rule.rect.width * scaleX, rule.rect.height * scaleY);
         }
-        const infoBox = copy(".poster-info");
-        if (currentStyle === "style2-cute" && !document.querySelector(".poster-info").hidden) {
-          context.fillStyle = "rgba(67,130,139,.28)";
-          context.fillRect((infoBox.rect.left - bounds.left) * scaleX, (infoBox.rect.top - bounds.top - 1) * scaleY, infoBox.rect.width * scaleX, 1 * scaleY);
-        }
-
         try {
           context.getImageData(0, 0, 1, 1);
         } catch (error) {
@@ -664,7 +657,7 @@
       nameEn.value = "Pink Salmon";
       supplementInput.value = "太平洋鲑属 · 洄游鱼类";
       descriptorInput.value = "A Pacific salmon species";
-      fishScale.value = "110";
+      fishScale.value = "100";
       applyFishScale(fishScale.value, true);
       titleGap.value = "24";
       applyTitleGap(true);
@@ -673,7 +666,7 @@
       fishFlipped = false;
       applyFishDirection();
       cnSize.value = "160";
-      enSize.value = "50";
+      enSize.value = "38";
       cnColor.value = "#173944";
       enColor.value = "#43828b";
       applyTypography();
