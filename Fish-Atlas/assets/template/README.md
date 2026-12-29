@@ -18,7 +18,7 @@ python3 -m http.server 8765
 - **风格二**是默认方向：成熟手绘涂鸦式鱼类插画，以有力黑色外轮廓、表现性墨线和克制的水粉/丙烯色块为特征；保持鱼种可辨，不做低幼Q版或写实标本风。粉红鲑素材只作画法参考，不能把鲑鱼体态和粉色条纹带入其他鱼种。
 - 两种风格是两套完整组合：鱼类插画处理、背景、版式和字体必须匹配。切换风格后，当前鱼图会被标记为不匹配，必须重新上传按目标风格制作的本鱼种插画才能导出；旧鱼图只能作为物种形态参考。
 - 风格二现在只锁定四个信息：中文名称、英文名称、英文补充信息、中文补充信息。上下两区参考风格一：鱼在上方约 75%，完整信息组在下方约 25%；整体居中，组内从左到右依次为中文名、竖线、三行左对齐信息（英文名、英文补充信息、中文补充信息）。风格二鱼体默认 100%，比此前略小。不增加编号、分类标签或学名等字段。
-- 风格二提供三种背景预设：现有浅薄荷图纸感 `technical-mint.png`、纯白底浅灰细网格 `style2-grid-light.svg`、香蕉黄底浅灰细网格 `style2-grid-color.svg`。两款网格都不带其他装饰。风格一原有的背景预设继续保留。
+- 风格二提供四种背景预设：现有浅薄荷图纸感 `technical-mint.png`、纯白底浅灰细网格 `style2-grid-light.svg`、香蕉黄底浅灰细网格 `style2-grid-color.svg`、橘色底浅灰细网格 `style2-grid-orange.svg`。三款网格间距均为 112 px，且不带其他装饰。风格一原有的背景预设继续保留。
 - 风格二使用 `AlimamaShuHeiTi-Bold.woff2` 做四个字段的排版；鱼体位于上方主体区域，信息组固定在下方。
 - 图片生成阶段默认不生成文字；标题和资料由模板后期排版。物种资料必须按当前鱼种核实，不要沿用粉红鲑示例字段。
 
@@ -39,6 +39,7 @@ python3 -m http.server 8765
 - `assets/backgrounds/technical-mint.png`：风格二默认浅薄荷技术图纸底纹。
 - `assets/backgrounds/style2-grid-light.svg`：风格二纯白底浅灰细网格，无额外装饰。
 - `assets/backgrounds/style2-grid-color.svg`：风格二香蕉黄底浅灰细网格，无额外装饰。
+- `assets/backgrounds/style2-grid-orange.svg`：风格二橘色底浅灰细网格，无额外装饰。
 - `assets/backgrounds/`：风格一原有背景预设与技术图纸底纹。
 - `assets/fonts/AlimamaShuHeiTi-Bold.woff2`：风格二中英字体。
 - `assets/fonts/AlimamaDongFangDaKai-Regular.woff2`：风格一中英字体。

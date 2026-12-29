@@ -63,6 +63,9 @@
     .poster[data-background="style2-grid-color"] {
       background-image: url("./assets/backgrounds/style2-grid-color.svg");
     }
+    .poster[data-background="style2-grid-orange"] {
+      background-image: url("./assets/backgrounds/style2-grid-orange.svg");
+    }
     .fish-zone {
       position: absolute;
       left: 0; top: 25%; width: 100%; height: 50%;
@@ -169,7 +172,7 @@
     .background-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .background-grid button { min-height: 38px; border-color: rgba(37,74,82,.25); background: transparent; color: #315e67; font-size: 11px; letter-spacing: .02em; }
     .background-grid button.active { border-color: #43828b; background: #dcebe5; color: #183b44; }
-    body[data-style="style2-cute"] .background-grid [data-background]:not([data-background="technical"], [data-background="style2-grid-light"], [data-background="style2-grid-color"]) { display: none; }
+    body[data-style="style2-cute"] .background-grid [data-background]:not([data-background="technical"], [data-background="style2-grid-light"], [data-background="style2-grid-color"], [data-background="style2-grid-orange"]) { display: none; }
     input[type="file"]::file-selector-button { margin-right: 10px; border: 1px solid rgba(37,74,82,.25); background: #e4eee8; color: #244650; padding: 5px 8px; border-radius: 2px; }
     .range-row { display: grid; grid-template-columns: 1fr 56px; gap: 11px; align-items: center; }
     input[type="range"] { width: 100%; accent-color: #be965d; }
@@ -264,6 +267,7 @@
             <button type="button" data-background="technical" class="active">浅薄荷图纸</button>
             <button type="button" data-background="style2-grid-light">白底浅灰网格</button>
             <button type="button" data-background="style2-grid-color">香蕉黄浅灰网格</button>
+            <button type="button" data-background="style2-grid-orange">橘色浅灰网格</button>
             <button type="button" data-background="espresso">深咖啡</button>
             <button type="button" data-background="olive">橄榄绿</button>
             <button type="button" data-background="indigo">靛蓝灰</button>
@@ -357,6 +361,7 @@
       technical: "./assets/backgrounds/technical-mint.png",
       "style2-grid-light": "./assets/backgrounds/style2-grid-light.svg",
       "style2-grid-color": "./assets/backgrounds/style2-grid-color.svg",
+      "style2-grid-orange": "./assets/backgrounds/style2-grid-orange.svg",
       espresso: "./assets/backgrounds/espresso-ochre.png",
       olive: "./assets/backgrounds/olive-paper.png",
       indigo: "./assets/backgrounds/indigo-paper.png",
