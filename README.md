@@ -1,47 +1,66 @@
-# 鱼图志 · Fish Atlas
+# 鱼图志 · 鱼类图鉴海报 Skill
 
-Fish-Atlas is a Codex Skill for creating standardized 3:4 fish-atlas posters and archiving source art, cutouts, backgrounds, and exports.
+用统一模板制作 3:4 鱼类海报，并把原图、透明抠图、背景、成品和元数据归档到鱼种目录。海报字体、布局、背景与导出尺寸由模板统一控制；鱼类插画由当前会话的图片生成工具生成，也可以使用用户提供的图片。
 
-## Current capabilities
+## 成品示例
 
-- **Style 1 — vintage atlas:** preserves the existing espresso-paper treatment, restrained specimen look, and lower bilingual title layout.
-- **Style 2 — expressive hand-drawn graffiti illustration:** the default. It uses mature ink-and-gouache character, a clear strong black outer contour, and species-specific traits without looking childish or photorealistic.
-- **Style bundles stay separate:** each style has its own matching fish-art treatment, background, layout, and font. A Style 1 fish is not reused directly in a Style 2 poster; switching styles requires a fresh target-style fish illustration.
-- **Style 2 content and layout:** exactly four fields in a Style 1-like top/bottom split: fish above, information group below. Center the entire lower group with the Chinese name on the left, a vertical divider, and three left-aligned rows on the right: English name, English supplemental information, and Chinese supplemental information. Style 2 fish scale defaults to 100%.
-- **Style 2 backgrounds:** retained pale-mint technical drawing, plus plain white, banana-yellow, or orange backgrounds with the same light-gray grid. The three grid backgrounds use 112 px spacing and have no extra decoration.
-- **Fonts:** Style 2 uses the bundled `AlimamaShuHeiTi-Bold`; Style 1 retains `AlimamaDongFangDaKai`.
-- **Style 2 consistency:** use the pink-salmon art as a style-only reference, not as a species reference. Keep the same image model/provider and shared prompt clauses; extract with `chroma-magenta 64 1 0` so the strong generated black contour is not thickened again.
-- **Editable content:** the four approved text fields, fish size/direction, title sizes/colors/gap, and custom background.
-- **Standard export:** 1536 × 2048 px (3:4) PNG. Keep generated artwork text-free and add all lettering in the template.
-- The default poster workflow does not generate or archive Xiaohongshu copy; the user controls copy separately.
+### 风格一 · 复古图鉴：狮子鱼
 
-## Install
+![风格一狮子鱼海报](Fish-Atlas/assets/examples/style1-lionfish-poster-3x4.png)
 
-Requires Node.js / npm. Run:
+### 风格二 · 手绘涂鸦图鉴：海鲈鱼
 
-```bash
-npx skills add https://github.com/teo5777/Fish-Atlas --skill Fish-Atlas
+![风格二海鲈鱼海报](Fish-Atlas/assets/examples/style2-japanese-seabass-poster-3x4.png)
+
+## 能力
+
+- **两套完整视觉风格**：风格一保留深咖啡纸纹、复古图鉴插画和大楷字体；默认风格二使用成熟手绘墨线与水粉色块、数黑体和上鱼下信息布局。切换风格后需提供匹配目标风格的新鱼图。
+- **可编辑海报模板**：支持鱼种中英文名、风格二中英补充信息、鱼体大小与方向、字体参数和自定义背景。风格二下方信息组整体居中，中文名、竖线、右侧左对齐三行信息依次排列。
+- **四种风格二背景**：浅薄荷技术图纸、白底浅灰网格、香蕉黄底浅灰网格、橘色底浅灰网格。三款纯网格间距为 112 px，不含额外装饰。
+- **透明抠图与标准导出**：支持纯色 chroma 素材清理；PNG 输出固定为 1536 × 2048 px。所有文字由模板后期排版，鱼图生成阶段不加字。
+- **单篇与系列归档**：检查鱼种名录避免重复建档；按鱼种归档原图、抠图、成品、背景和元数据；系列可记录范围、状态与进度图。默认不生成社媒文案。
+
+## 实现架构
+
+```text
+Fish-Atlas/
+├── SKILL.md                         # 触发说明、核心规则与简明工作流
+├── agents/openai.yaml               # Codex 展示信息和默认提示
+├── references/production-workflow.md # 生成、模板、导出与归档细则
+├── assets/template/
+│   ├── index.html                   # 单页编辑器与 PNG 渲染器
+│   └── assets/                      # 字体、背景、示例鱼素材
+├── assets/examples/                 # README 展示的两张成品海报
+└── scripts/
+    ├── extract-fish-clean.swift     # macOS 纯色抠图与边缘清理
+    └── create_entry.py              # 去重、版本归档、索引和元数据更新
 ```
 
-To install globally for the current user, add `--global`:
+图片生成器由 Codex 会话提供，不随 Skill 打包。浏览器通过本地 HTTP 打开模板，先预览，再把同一背景和排版渲染为标准 PNG。归档脚本只管理项目文件，不负责生成图片或排海报。
 
-```bash
+## 安装与使用
+
+安装到当前用户：
+
+```sh
 npx skills add https://github.com/teo5777/Fish-Atlas --skill Fish-Atlas --global
 ```
 
-Invoke the installed Skill in Codex as `$fish-atlas`.
+在 Codex 中调用 `$fish-atlas`。生成单张海报时说明鱼种和风格，或提供鱼图；制作系列时再说明主题及范围。先查看项目根目录的 `Fish.md` 与 `catalog.json`，沿用已有鱼种目录。
 
-## Use
+在已有项目中预览：
 
-1. Generate or provide one fish image. Standard orientation is mouth/head left, tail right; the image model should not add text.
-2. Use the project-wide `template/` to select Style 1 or Style 2. Style 2 accepts only the Chinese name, English name, English supplemental information, and Chinese supplemental information.
-3. From the project root, run `python3 -m http.server 8765` and open `http://127.0.0.1:8765/template/`. Do not use `file://` or PNG export may be blocked by browser security.
-4. Keep one root `template/`, one root `Fish.md`, and one folder per fish named `中文名｜English Name`. Use `scripts/create_entry.py` to archive poster assets; only pass social-copy arguments when copy is explicitly requested.
+```sh
+cd /path/to/fish-atlas-project
+python3 -m http.server 8765
+```
 
-## Requirements
+打开 `http://127.0.0.1:8765/template/`。不要通过 `file://` 打开，否则浏览器可能阻止 PNG 导出。Skill 内置模板路径为 `Fish-Atlas/assets/template/`；首次建项目时复制到项目根目录 `template/`，之后原位更新，不按鱼种复制模板。
 
-- Codex with an image-generation tool for AI source art; a user-provided image also works.
-- Modern browser and Python 3 for local preview/export.
-- macOS for the bundled Swift/CoreGraphics chroma extractor. Other systems need a compatible chroma-key tool.
+## 运行要求
 
-Layout and typography are deterministic; generated fish artwork may vary by image model/version. Verify supplemental information for the current fish rather than inheriting sample text.
+- Codex 图片生成工具，或用户提供的鱼图。
+- Python 3 和支持本地 HTTP 的现代浏览器。
+- 内置 Swift/CoreGraphics 抠图脚本需要 macOS；其他系统可使用兼容抠图工具，并在导出前检查透明边缘。
+
+版式与排版参数固定；图片模型生成的鱼体细节可能随模型版本变化。鱼种补充资料需按当前物种核实，不沿用模板示例内容。

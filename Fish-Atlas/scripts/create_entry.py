@@ -28,8 +28,8 @@ def copy_file(source: str | None, destination: Path) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    project_default = os.environ.get("FISH_ATLAS_PROJECT", str(Path.cwd()))
-    parser.add_argument("--root", default=project_default, help="Project root; contains one global template/ and Fish.md (default: FISH_ATLAS_PROJECT or current directory)")
+    project_default = os.environ.get("FISH_ATLAS_PROJECT", str(Path.home() / "Documents/Codex/fish-atlas-library"))
+    parser.add_argument("--root", default=project_default, help="Project root; contains one global template/ and Fish.md (default: FISH_ATLAS_PROJECT or ~/Documents/Codex/fish-atlas-library/)")
     parser.add_argument("--mode", choices=["single", "collection"], default="single", help="single poster or collection edition")
     parser.add_argument("--collection-slug", default="")
     parser.add_argument("--collection-name", default="")
@@ -56,14 +56,16 @@ def main() -> int:
     parser.add_argument("--cutout")
     parser.add_argument("--background")
     parser.add_argument("--poster")
-    parser.add_argument("--fish-size-percent", type=int, default=110)
+    parser.add_argument("--fish-size-percent", type=int)
     parser.add_argument("--title-gap-px", type=int, default=24)
     parser.add_argument("--background-name", default="")
     args = parser.parse_args()
+    if args.fish_size_percent is None:
+        args.fish_size_percent = 110 if args.visual_style == "style1-vintage" else 100
     if args.mode == "collection" and not (args.collection_slug and args.collection_name and args.collection_scope):
         parser.error("collection mode requires --collection-slug, --collection-name and --collection-scope.")
-    if not 50 <= args.fish_size_percent <= 200:
-        parser.error("--fish-size-percent must be between 50 and 200.")
+    if not 50 <= args.fish_size_percent <= 140:
+        parser.error("--fish-size-percent must be between 50 and 140.")
     if not 0 <= args.title_gap_px <= 120:
         parser.error("--title-gap-px must be between 0 and 120.")
 
