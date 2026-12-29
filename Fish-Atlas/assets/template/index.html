@@ -120,22 +120,22 @@
     .poster[data-style="style2-cute"] .title-zone {
       left: 50%; top: 75%; width: max-content; max-width: 90%; height: 22%;
       transform: translateX(-50%); display: grid;
-      grid-template-columns: minmax(0, max-content) 1px minmax(0, 42cqw);
-      column-gap: 2.4cqw; align-items: center;
+      grid-template-columns: max-content 1px max-content; grid-template-rows: max-content;
+      column-gap: 2.4cqw; align-content: center; align-items: center;
     }
     .poster[data-style="style2-cute"] .title-cn {
       position: static; max-width: 30cqw; color: #173944; font-size: 7.5cqw;
       line-height: 1.12; letter-spacing: .02em; text-indent: 0; text-align: left;
     }
     .poster[data-style="style2-cute"] .title-divider {
-      width: 1px; height: 100%; min-height: 42px; background: rgba(228,133,140,.85);
+      width: 1px; height: auto; min-height: 0; align-self: stretch; background: rgba(228,133,140,.85);
     }
     .poster[data-style="style2-cute"] .title-en {
       position: static; max-width: 100%; margin: 0; color: #173944;
       font-size: 2.45cqw; line-height: 1.2; letter-spacing: .1em; text-indent: .1em; text-align: left;
     }
     .poster-info {
-      position: static; width: 42cqw; min-width: 0; display: flex; flex-direction: column; gap: .55cqw;
+      position: static; width: max-content; max-width: 42cqw; min-width: 0; display: flex; flex-direction: column; gap: .55cqw;
       align-items: flex-start; color: #244650; font-family: "Alimama ShuHeiTi", sans-serif;
     }
     .poster-info[hidden] { display: none; }
