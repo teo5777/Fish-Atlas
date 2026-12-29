@@ -5,12 +5,12 @@ Fish-Atlas is a Codex Skill for creating standardized 3:4 fish-atlas posters and
 ## Current capabilities
 
 - **Style 1 — vintage atlas:** preserves the existing espresso-paper treatment, restrained specimen look, and lower bilingual title layout.
-- **Style 2 — cute and species-feature-led:** the new default. It keeps a friendly cartoon treatment without forcing oversized heads, and prioritizes the silhouette, fins, markings, and colors that make each fish recognizable.
+- **Style 2 — expressive hand-drawn graffiti illustration:** the default. It uses mature ink-and-gouache character, a clear strong black outer contour, and species-specific traits without looking childish or photorealistic.
 - **Style bundles stay separate:** each style has its own matching fish-art treatment, background, layout, and font. A Style 1 fish is not reused directly in a Style 2 poster; switching styles requires a fresh target-style fish illustration.
 - **Style 2 content and layout:** exactly four fields — Chinese name, English name, supplemental information, and short English description. The fish remains above; names form a staggered lower group and the two supporting fields sit below.
 - **Style 2 backgrounds:** light technical drawing, light grid, or moderately saturated color grid.
 - **Fonts:** Style 2 uses the bundled `AlimamaShuHeiTi-Bold`; Style 1 retains `AlimamaDongFangDaKai`.
-- **Style 2 consistency:** keep the same image model/provider and shared prompt clauses for a series, generate on a flat magenta matte, then run the bundled extractor with `chroma-magenta 64 1 1`; the final `1` adds only a subtle outer-edge reinforcement.
+- **Style 2 consistency:** use the pink-salmon art as a style-only reference, not as a species reference. Keep the same image model/provider and shared prompt clauses; extract with `chroma-magenta 64 1 0` so the strong generated black contour is not thickened again.
 - **Editable content:** the four approved text fields, fish size/direction, title sizes/colors/gap, and custom background.
 - **Standard export:** 1536 × 2048 px (3:4) PNG. Keep generated artwork text-free and add all lettering in the template.
 - The default poster workflow does not generate or archive Xiaohongshu copy; the user controls copy separately.
