@@ -1,15 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1536" height="2048" viewBox="0 0 1536 2048">
-  <rect width="1536" height="2048" fill="#e8eee9"/>
-  <g fill="none" stroke-width="2" opacity="0.52">
-    <path stroke="#7fa5a0" d="M0 128H1536M0 384H1536M0 640H1536M0 896H1536M0 1152H1536M0 1408H1536M0 1664H1536M0 1920H1536"/>
-    <path stroke="#d39482" d="M128 0V2048M384 0V2048M640 0V2048M896 0V2048M1152 0V2048M1408 0V2048"/>
-    <path stroke="#c4a86d" d="M0 256H1536M0 768H1536M0 1280H1536M0 1792H1536"/>
-  </g>
-  <g fill="none" opacity="0.48">
-    <circle cx="264" cy="420" r="148" stroke="#d39482" stroke-width="3"/>
-    <circle cx="264" cy="420" r="8" fill="#d39482"/>
-    <path d="M116 420H412M264 272V568" stroke="#7fa5a0" stroke-width="2"/>
-    <path d="M1010 1510c130-150 260-150 390 0M1010 1510c130 150 260 150 390 0" stroke="#c4a86d" stroke-width="3"/>
-    <path d="M1030 360h300M1180 210v300" stroke="#7fa5a0" stroke-width="2"/>
+  <rect width="1536" height="2048" fill="#f4d34e"/>
+  <g fill="none" stroke="#c8c8c8" stroke-width="1.5">
+    <path d="M0 128H1536M0 256H1536M0 384H1536M0 512H1536M0 640H1536M0 768H1536M0 896H1536M0 1024H1536M0 1152H1536M0 1280H1536M0 1408H1536M0 1536H1536M0 1664H1536M0 1792H1536M0 1920H1536"/>
+    <path d="M128 0V2048M256 0V2048M384 0V2048M512 0V2048M640 0V2048M768 0V2048M896 0V2048M1024 0V2048M1152 0V2048M1280 0V2048M1408 0V2048"/>
   </g>
 </svg>
